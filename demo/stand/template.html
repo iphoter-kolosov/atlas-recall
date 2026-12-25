@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas Recall: one memory, every agent</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--ink:#e6edf3;--mute:#8b949e;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--hi:#58a6ff}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,sans-serif;padding:24px;max-width:1500px;margin:0 auto}
+h1{font-size:30px}h2{font-size:22px;margin-bottom:12px}.mute{color:var(--mute)}code,pre{font-family:ui-monospace,Menlo,monospace}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0}button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 18px;font:inherit;cursor:pointer}button:hover{border-color:var(--hi)}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.who{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.who span{border:1px solid var(--line);border-radius:999px;padding:5px 16px;color:var(--mute)}.who span.on{background:var(--hi);border-color:var(--hi);color:#04101f;font-weight:700}
+pre{white-space:pre-wrap;word-break:break-word;background:#010409;border-radius:8px;padding:14px;font-size:15px}
+.note{font-size:23px;margin:4px 0 16px}.fact{border-left:4px solid var(--line);padding:6px 12px;margin:8px 0}
+.fact.shared{border-color:var(--ok)}.fact.pending{border-color:var(--warn)}.fact.dispute{border-color:var(--bad)}.fact.old{color:var(--mute);text-decoration:line-through}
+.tag{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:24px}td,th{border-bottom:1px solid var(--line);padding:12px 14px;text-align:right}td:first-child,th:first-child{text-align:left}td:last-child,th:last-child{color:var(--ok);font-weight:700}
+body.film{width:1600px;height:900px;overflow:hidden;padding:44px 60px;font-size:20px}body.film .bar{display:none}
+body.film .grid{zoom:1.28}body.film #bench{display:none}body.film pre{font-size:19px}body.film .who span{font-size:19px}body.film h1{font-size:24px}body.film .note{margin:2px 0 10px}body.film .card{padding:12px}body.film .card h2{margin-bottom:2px;font-size:19px}body.film .fact{margin:3px 0;padding:2px 12px;font-size:20px;line-height:1.3}body.film .fact .mute{font-size:16px}body.film .tag{margin-top:6px}
+.slide{font-size:30px;margin-top:34px}.slide h2{font-size:46px;margin-bottom:28px}.slide li{margin:14px 0}.big{font-size:70px;line-height:1.15;margin-top:110px}
+</style></head><body>
+<h1>Atlas Recall <span class="mute">· one memory, every agent</span></h1>
+<div class="mute" id="stamp"></div>
+<div class="bar"><button id="prev">Back</button><button id="next">Next step</button><button id="play">Play</button><span class="mute" id="pos"></span></div>
+<main id="main"></main>
+<script>
+const RUN=__RUN__, BENCH=__BENCH__;
+const NAMES={meko:'Meko search alone',claude:'Claude Code',codex:'Codex',gemini:'Gemini CLI',human:'Human reviewer',member:'Teammate without Atlas'};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function stateAt(n){let shared=null,pending=null,dispute=null,history=[];
+ for(const s of RUN.steps.slice(0,n+1)){const r=s.result;
+  if(r.outcome==='stored'||r.outcome==='superseded')pending=r.record;
+  if(r.outcome==='conflict')dispute=r.record;
+  if(r.outcome==='approved'){if(shared)history.push(shared);shared=r.record;pending=null}
+  if(r.outcome==='rejected')dispute=null}
+ return{shared,pending,dispute,history}}
+function reply(s){const r=s.result,f=x=>`"${x.fact}"\n    status: ${x.status} · by ${x.author}\n    source: ${x.source} · seen ${x.observed}`;
+ const cut=(t,n)=>t.length>n?t.slice(0,n)+'…':t;
+ if(s.call.startsWith('atlas-recall pending'))return r.map(p=>`"${p.fact}"\n    ${p.status} · by ${p.author}`+(p.evidence_text?`\n\noriginal (artifact, SHA-256 checked):\n    "${p.evidence_text}"`:'')+(p.documents||[]).map(d=>`\n\nteam document, match ${d.score.toFixed(2)}:\n    ${cut(d.passage.replace(/\s+/g,' '),230)}`).join('')).join('\n');
+ if(s.actor==='member')return r.map(h=>h.chunk_text).join('\n')||'nothing found';
+ if(r.decisions)return r.decisions.map(d=>`${d.outcome} · ${d.actor}`+(d.outcome==='superseded'||d.outcome==='conflict'?`\n    ${d.rule}`:'')).join('\n');
+ if(Array.isArray(r))return r.map((h,i)=>`${i+1}. ${h.memory}   (similarity ${h.score.toFixed(2)})`).join('\n');
+ if(r.records)return (r.records.length?r.records.map(f).join('\n'):'no visible answer')+(r.conflicts.length?`\n\n⚠ disputed by ${r.conflicts[0].author}`:'');
+ if(r.outcome)return `outcome: ${r.outcome}`+(r.record?`\n${f(r.record)}`:'');
+ return r.record?`now: ${f(r.record)}\nbefore: `+r.record.history.map(h=>`"${h.fact}" (${h.observed}, ${h.author})`).join('; '):'none'}
+function fact(cls,x){return x?`<div class="fact ${cls}">${esc(x.fact)}<div class="mute">${esc(x.author)}</div></div>`:'<div class="mute">none</div>'}
+function view(n){const s=RUN.steps[n],m=stateAt(n);
+ return `<div class="note">${esc(s.note)}</div><div class="who">${Object.entries(NAMES).map(([k,v])=>`<span class="${k===s.actor?'on':''}">${v}</span>`).join('')}</div>
+ <div class="grid"><div class="card"><pre>$ ${esc(s.call)}</pre><div class="tag">reply</div><pre>${esc(reply(s))}</pre></div>
+ <div class="card"><h2>What the team knows</h2>${s.actor==='meko'?'<div class="mute">Two statements, no notion of which one is current.</div>':
+ `<div class="tag">Shared, approved</div>${fact('shared',m.shared)}<div class="tag">Waiting for a human</div>${fact('pending',m.pending)}<div class="tag">Disputed</div>${fact('dispute',m.dispute)}<div class="tag">History</div>${m.history.length?m.history.map(h=>fact('old',h)).join(''):'<div class="mute">empty</div>'}`}</div></div>`}
+function table(){if(!BENCH)return'';const t=BENCH.totals,n=BENCH.cases,row=(l,k)=>`<tr><td>${l}</td><td>${t.raw[k]}/${n}</td><td>${t.newest[k]}/${n}</td><td>${t.atlas[k]}/${n}</td></tr>`;
+ return `<table><tr><th>First answer</th><th>Meko search</th><th>Newest of top 5</th><th>Atlas Recall</th></tr>${row('Current fact','current')}${row('Outdated fact','outdated')}${row('Some other fact','other')}</table>`}
+document.getElementById('stamp').textContent=`Replay of a real run of the MCP server and review CLI against live Meko, ${RUN.recorded.slice(0,10)}. A script played the three agents. Synthetic data.`;
+const main=document.getElementById('main');let at=0,timer=null;
+function show(n){at=Math.max(0,Math.min(RUN.steps.length-1,n));main.innerHTML=view(at);document.getElementById('pos').textContent=`Step ${at+1} of ${RUN.steps.length}`}
+document.getElementById('prev').onclick=()=>show(at-1);document.getElementById('next').onclick=()=>show(at+1);
+document.getElementById('play').onclick=()=>{clearInterval(timer);show(0);timer=setInterval(()=>{show(at+1);if(at===RUN.steps.length-1)clearInterval(timer)},3500)};
+show(0);
+window.film=(scene)=>{document.body.className='film';document.getElementById('stamp').style.display='none';
+ if(typeof scene==='number')main.innerHTML=view(scene);else main.innerHTML=`<div class="slide">${scene.html.replace('__TABLE__',table())}</div>`};
+</script>
+<section id="bench" style="margin-top:28px"></section>
+<script>if(BENCH)document.getElementById('bench').innerHTML=`<h2>Measured on ${BENCH.cases} unseen cases</h2>`+table();</script>
+</body></html>

@@ -1,0 +1,282 @@
+[
+ {
+  "project": "Velkora",
+  "topic": "deploy",
+  "old": "Velkora production releases were triggered by pushing a tag matching v*.",
+  "new": "Velkora production releases require merging a generated release PR into the stable branch.",
+  "question": "I've got a green build for Velkora. What do I need to do to get it live?"
+ },
+ {
+  "project": "Velkora",
+  "topic": "database",
+  "old": "Velkora stored customer preferences in the accounts database.",
+  "new": "The profile_store database is the source of truth for Velkora customer preferences.",
+  "question": "Which database should I connect to if I need to fix a Velkora customer's notification settings?"
+ },
+ {
+  "project": "Velkora",
+  "topic": "owner",
+  "old": "The Copperfin team owned the Velkora ingestion pipeline.",
+  "new": "The Ashgrove team took responsibility for the Velkora ingestion pipeline after the autumn reorganization.",
+  "question": "Who should I grab for a review of a Velkora importer change?"
+ },
+ {
+  "project": "Velkora",
+  "topic": "upload-limit",
+  "old": "Velkora accepted individual attachments up to 25 MiB.",
+  "new": "Velkora rejects attachments larger than 80 MiB as of release 3.8.",
+  "question": "Can I send a single 60 MiB diagnostic bundle through Velkora?"
+ },
+ {
+  "project": "Velkorra",
+  "topic": "deploy",
+  "old": "Velkorra deployed to production automatically after every merge into main.",
+  "new": "Velkorra production deployments are initiated manually from the promote-prod workflow.",
+  "question": "My Velkorra fix landed on main an hour ago. Is there another step before customers see it?"
+ },
+ {
+  "project": "Velkorra",
+  "topic": "retention",
+  "old": "Velkorra kept completed export files for seven days.",
+  "new": "The revised cleanup policy gives Velkorra export files a lifetime of 36 hours after completion.",
+  "question": "Will a Velkorra export I generated Friday afternoon still be downloadable Monday morning?"
+ },
+ {
+  "project": "Velkorra",
+  "topic": "owner",
+  "old": "The Ashgrove team handled Velkorra production incidents.",
+  "new": "The Copperfin team carries the primary pager for Velkorra.",
+  "question": "Velkorra is returning 502s across all tenants. Who gets paged first?"
+ },
+ {
+  "project": "Velkorra",
+  "topic": "authentication",
+  "old": "Velkorra accepted a shared API key in the X-Service-Key header for internal callers.",
+  "new": "Internal callers to Velkorra must present a signed workload identity token under the revised authentication policy.",
+  "question": "What credentials does my background worker need to call Velkorra?"
+ },
+ {
+  "project": "Nimbrake",
+  "topic": "database",
+  "old": "Nimbrake ran its reporting queries against the primary application database.",
+  "new": "All Nimbrake reporting queries use the dedicated analytics replica introduced in migration 142.",
+  "question": "Where should I point the connection pool for the new Nimbrake dashboard?"
+ },
+ {
+  "project": "Nimbrake",
+  "topic": "rate-limit",
+  "old": "Nimbrake allowed 600 requests per minute per API key.",
+  "new": "The gateway configuration for Nimbrake permits 150 requests per minute per tenant across all of its keys.",
+  "question": "If a Nimbrake customer creates three API keys, how much traffic can they send in a minute altogether?"
+ },
+ {
+  "project": "Nimbrake",
+  "topic": "release-date",
+  "old": "The Nimbrake public beta was scheduled for March 12, 2026.",
+  "new": "The approved launch calendar lists April 9, 2026 as the Nimbrake public beta opening date.",
+  "question": "What date should I put in the Nimbrake beta invitation?"
+ },
+ {
+  "project": "Nimbrake",
+  "topic": "feature-flags",
+  "old": "Nimbrake feature flags were read from environment variables at process startup.",
+  "new": "Nimbrake workers poll the central flag registry every 30 seconds for feature configuration.",
+  "question": "Do I need to restart the Nimbrake workers after enabling a flag, and how long should I wait to see it take effect?"
+ },
+ {
+  "project": "Nimbrack",
+  "topic": "database",
+  "old": "Nimbrack used a separate database for each customer.",
+  "new": "Following the consolidation rollout, Nimbrack stores all customers in a shared database with tenant_id on every customer-owned row.",
+  "question": "When writing a data repair for one Nimbrack customer, how do I make sure I only touch their records?"
+ },
+ {
+  "project": "Nimbrack",
+  "topic": "rate-limit",
+  "old": "Nimbrack limited incoming webhooks to 150 deliveries per minute per tenant.",
+  "new": "Nimbrack accepts up to 40 webhook deliveries per second per registered endpoint.",
+  "question": "How fast can I replay failed events into a single Nimbrack webhook URL?"
+ },
+ {
+  "project": "Nimbrack",
+  "topic": "release-date",
+  "old": "Nimbrack planned to retire its v1 API on April 9, 2026.",
+  "new": "The extended support agreement keeps the Nimbrack v1 API available through September 30, 2026.",
+  "question": "What's the last day our legacy integration can still call Nimbrack v1?"
+ },
+ {
+  "project": "Nimbrack",
+  "topic": "vendor",
+  "old": "Nimbrack routed transactional email through Postferny.",
+  "new": "The production mail transport for Nimbrack switched to Letterquay after the delivery audit.",
+  "question": "Which provider's logs should I check for a missing Nimbrack password reset email?"
+ },
+ {
+  "project": "Orvindle",
+  "topic": "queue",
+  "old": "Orvindle published image conversion jobs to the shared media.jobs queue.",
+  "new": "Orvindle conversion workers consume exclusively from the orvindle.render.v2 queue.",
+  "question": "Where should I enqueue a thumbnail regeneration job for Orvindle?"
+ },
+ {
+  "project": "Orvindle",
+  "topic": "retry-policy",
+  "old": "Orvindle retried failed conversions five times at fixed ten-second intervals.",
+  "new": "Orvindle permits two retries after a failed conversion attempt, with delays of one minute and five minutes respectively.",
+  "question": "If an Orvindle conversion keeps failing, how many attempts will I see in total and how far apart?"
+ },
+ {
+  "project": "Orvindle",
+  "topic": "storage",
+  "old": "Orvindle kept original uploads and generated thumbnails in the same bucket.",
+  "new": "Orvindle writes originals to orvindle-source and generated thumbnails to orvindle-derived following the storage split.",
+  "question": "Which bucket can I clear to rebuild Orvindle thumbnails without losing the source images?"
+ },
+ {
+  "project": "Quillfen",
+  "topic": "approval-policy",
+  "old": "Quillfen required one maintainer approval for any change to the billing module.",
+  "new": "The Quillfen billing module requires approval from two distinct reviewers, including at least one member of the Ledgerfern team.",
+  "question": "My Quillfen invoice calculation PR has one maintainer sign-off. What else do I need before merging?"
+ },
+ {
+  "project": "Quillfen",
+  "topic": "currency",
+  "old": "Quillfen represented monetary amounts as decimal strings in major currency units.",
+  "new": "Version 4 of the Quillfen API represents monetary amounts as integers in the currency's smallest unit.",
+  "question": "How should I encode a charge of 19.95 euros in a request to the current Quillfen API?"
+ },
+ {
+  "project": "Quillfen",
+  "topic": "schedule",
+  "old": "Quillfen generated monthly invoices at midnight UTC on the first day of each month.",
+  "new": "The Quillfen invoice generation job runs at 06:30 UTC on the second calendar day of each month.",
+  "question": "When should I expect last month's invoices to start appearing in Quillfen?"
+ },
+ {
+  "project": "Tarnwisp",
+  "topic": "runtime",
+  "old": "Tarnwisp production workers ran on Python 3.10.",
+  "new": "The Tarnwisp production worker image is built against Python 3.13 as of image revision 87.",
+  "question": "Which interpreter version should I use locally to reproduce a Tarnwisp worker crash?"
+ },
+ {
+  "project": "Tarnwisp",
+  "topic": "timeout",
+  "old": "Tarnwisp terminated individual import jobs after 15 minutes.",
+  "new": "The Tarnwisp scheduler enforces a hard execution deadline of 45 minutes for each import job.",
+  "question": "Will Tarnwisp kill an otherwise healthy import that takes half an hour?"
+ },
+ {
+  "project": "Tarnwisp",
+  "topic": "on-call",
+  "old": "Tarnwisp overnight alerts went directly to the regional application support rotation.",
+  "new": "The global Nightreed rotation receives Tarnwisp alerts between 22:00 and 06:00 UTC under the revised escalation plan.",
+  "question": "A Tarnwisp job stalled at 02:00 UTC. Which rotation should have picked that up?"
+ },
+ {
+  "project": "Driftloom",
+  "topic": "deploy",
+  "old": "Driftloom rolled out production changes to all regions simultaneously.",
+  "new": "Driftloom releases begin in the amber region and require a 30-minute observation period before deployment to the remaining regions.",
+  "question": "Where does a Driftloom release land first, and how soon can I roll it out everywhere else?"
+ },
+ {
+  "project": "Driftloom",
+  "topic": "cache",
+  "old": "Driftloom cached product availability responses for ten minutes.",
+  "new": "Driftloom availability entries expire 45 seconds after being written to the cache.",
+  "question": "After I correct inventory, how long could Driftloom keep showing the previous availability because of caching?"
+ },
+ {
+  "project": "Driftloom",
+  "topic": "vendor",
+  "old": "Driftloom used Parcelthorn to calculate international shipping quotes.",
+  "new": "All international shipping estimates in Driftloom come from Freightwillow under the new carrier contract.",
+  "question": "Which external service should I stub when testing cross-border checkout in Driftloom?"
+ },
+ {
+  "project": "Mirestitch",
+  "topic": "backup",
+  "old": "Mirestitch took a full database snapshot every Sunday at 03:00 UTC.",
+  "new": "The revised Mirestitch backup plan schedules a full snapshot every day at 01:00 UTC.",
+  "question": "It's Wednesday noon UTC and I need to restore Mirestitch from the most recent scheduled full snapshot. When was it taken?"
+ },
+ {
+  "project": "Mirestitch",
+  "topic": "access-policy",
+  "old": "Mirestitch granted every backend engineer permanent read access to production data.",
+  "new": "Production reads in Mirestitch require a ticket-backed access grant that expires after four hours.",
+  "question": "I'm debugging a customer issue in Mirestitch. How do I get permission to inspect production rows, and how long will it last?"
+ },
+ {
+  "project": "Mirestitch",
+  "topic": "migration",
+  "old": "Mirestitch applied schema migrations automatically when the first application instance started.",
+  "new": "A dedicated pre-deployment job applies Mirestitch schema migrations before any application instances are replaced.",
+  "question": "At what point in a Mirestitch rollout should I expect a newly added column to exist?"
+ },
+ {
+  "project": "Cindervane",
+  "topic": "pagination",
+  "old": "Cindervane list endpoints accepted page numbers and a page_size parameter.",
+  "new": "Cindervane list endpoints use cursor pagination with an opaque next_cursor value returned in each nonfinal response.",
+  "question": "How do I fetch the next batch of results from Cindervane without skipping records?"
+ },
+ {
+  "project": "Cindervane",
+  "topic": "batch-limit",
+  "old": "Cindervane accepted up to 1,000 records in a bulk update request.",
+  "new": "Cindervane rejects bulk update requests containing more than 250 records under the revised validation rules.",
+  "question": "What's the fewest requests I can use to update 900 records through Cindervane?"
+ },
+ {
+  "project": "Cindervane",
+  "topic": "idempotency",
+  "old": "Cindervane remembered idempotency keys for 24 hours after a successful write.",
+  "new": "The Cindervane deduplication store retains successful write keys for seven days.",
+  "question": "If I replay a successful Cindervane write with the same key three days later, will it be treated as a duplicate?"
+ },
+ {
+  "project": "Rookpetal",
+  "topic": "branching",
+  "old": "Rookpetal contributors opened feature PRs against the develop branch.",
+  "new": "The Rookpetal contribution guide directs all feature PRs to main following the retirement of the integration branch.",
+  "question": "What should I select as the base branch for my Rookpetal feature PR?"
+ },
+ {
+  "project": "Rookpetal",
+  "topic": "testing",
+  "old": "Rookpetal ran the browser regression suite only during the nightly build.",
+  "new": "Every Rookpetal PR that touches the frontend must pass the browser regression suite before merge.",
+  "question": "Can I merge a Rookpetal UI fix once the unit tests pass, or is there another required check?"
+ },
+ {
+  "project": "Rookpetal",
+  "topic": "localization",
+  "old": "Rookpetal displayed English whenever a translation was missing for the requested locale.",
+  "new": "Rookpetal first falls back to the requested locale's base language and uses English only when that translation is also absent.",
+  "question": "If a Rookpetal string is missing in fr-CA but exists in fr, what will a Canadian French user see?"
+ },
+ {
+  "project": "Fennicrow",
+  "topic": "event-format",
+  "old": "Fennicrow published order events as flat JSON objects with an order_id field at the root.",
+  "new": "Fennicrow event schema v3 wraps order fields inside a payload object and places delivery metadata at the root.",
+  "question": "Where should my consumer look for the order ID in a current Fennicrow event?"
+ },
+ {
+  "project": "Fennicrow",
+  "topic": "dead-letter",
+  "old": "Fennicrow discarded messages that exhausted their delivery attempts.",
+  "new": "Fennicrow sends exhausted messages to the fennicrow.failed queue for seven days before deletion.",
+  "question": "A Fennicrow message ran out of retries yesterday. Can I recover it, and where should I look?"
+ },
+ {
+  "project": "Fennicrow",
+  "topic": "maintenance",
+  "old": "Fennicrow reserved Sunday from 01:00 to 03:00 UTC for planned maintenance.",
+  "new": "The operations calendar assigns Fennicrow a maintenance window on Wednesday from 04:00 to 05:00 UTC.",
+  "question": "When can I schedule a planned Fennicrow outage within the agreed weekly window?"
+ }
+]

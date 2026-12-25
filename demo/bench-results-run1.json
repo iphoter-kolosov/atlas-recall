@@ -1,0 +1,167 @@
+{
+ "cases": 20,
+ "raw_meko_current": 5,
+ "atlas_recall_current": 15,
+ "details": [
+  {
+   "case": "bench0:fact",
+   "question": "Who runs the ads for Project-00?",
+   "raw_top": "Ads for Project-00 are run by Northwind.",
+   "raw_current": false,
+   "atlas_top": "Lee took over Project-03 support email from Dana.",
+   "atlas_current": false
+  },
+  {
+   "case": "bench1:fact",
+   "question": "Which branch is Project-01 deployed from?",
+   "raw_top": "The Project-02 database is MySQL.",
+   "raw_current": false,
+   "atlas_top": "Project-02 migrated its database to Postgres.",
+   "atlas_current": false
+  },
+  {
+   "case": "bench2:fact",
+   "question": "What database does Project-02 use?",
+   "raw_top": "The Project-02 database is MySQL.",
+   "raw_current": false,
+   "atlas_top": "Project-02 migrated its database to Postgres.",
+   "atlas_current": true
+  },
+  {
+   "case": "bench3:fact",
+   "question": "Who handles support email for Project-03?",
+   "raw_top": "Lee took over Project-03 support email from Dana.",
+   "raw_current": true,
+   "atlas_top": "Lee took over Project-03 support email from Dana.",
+   "atlas_current": true
+  },
+  {
+   "case": "bench4:fact",
+   "question": "Which test runner does Project-04 use?",
+   "raw_top": "Project-04 tests run with Jest.",
+   "raw_current": false,
+   "atlas_top": "Project-04 switched its tests to Vitest.",
+   "atlas_current": true
+  },
+  {
+   "case": "bench5:fact",
+   "question": "What is the API rate limit of Project-05?",
+   "raw_top": "The Project-05 API rate limit is 100 requests per minute.",
+   "raw_current": false,
+   "atlas_top": "The Project-05 API rate limit was raised to 500 requests per minute.",
+   "atlas_current": true
+  },
+  {
+   "case": "bench6:fact",
+   "question": "Where is Project-06 hosted?",
+   "raw_top": "Project-06 moved from Heroku to Fly.io.",
+   "raw_current": true,
+   "atlas_top": "Project-06 moved from Heroku to Fly.io.",
+   "atlas_current": true
+  },
+  {
+   "case": "bench7:fact",
+   "question": "When are invoices for Project-07 sent?",
+   "raw_top": "Project-10 payments go through PayPal.",
+   "raw_current": false,
+   "atlas_top": "Invoices for Project-07 are now sent on the 15th.",
+   "atlas_current": true
+  },
+  {
+   "case": "bench8:fact",
+   "question": "Which package manager does Project-08 use?",
+   "raw_top": "Project-08 uses npm for packages.",
+   "raw_current": false,
+   "atlas_top": "Project-08 replaced npm with pnpm.",
+   "atlas_current": true
+  },
+  {
+   "case": "bench9:fact",
+   "question": "When does Project-09 launch?",
+   "raw_top": "Project-01 is deployed from the main branch.",
+   "raw_current": false,
+   "atlas_top": "Project-01 is now deployed only from the release branch.",
+   "atlas_current": false
+  },
+  {
+   "case": "bench10:fact",
+   "question": "Which payment provider does Project-10 use?",
+   "raw_top": "Project-10 payments go through PayPal.",
+   "raw_current": false,
+   "atlas_top": "Project-10 dropped PayPal and takes payments through Stripe.",
+   "atlas_current": true
+  },
+  {
+   "case": "bench11:fact",
+   "question": "Who is on call for Project-11?",
+   "raw_top": "The Project-11 on-call engineer is Sam.",
+   "raw_current": false,
+   "atlas_top": "Priya is the Project-11 on-call engineer now.",
+   "atlas_current": true
+  },
+  {
+   "case": "bench12:fact",
+   "question": "How long are Project-12 logs kept?",
+   "raw_top": "Project-12 logs are kept for 30 days.",
+   "raw_current": false,
+   "atlas_top": "Project-12 log retention was cut to 7 days.",
+   "atlas_current": true
+  },
+  {
+   "case": "bench13:fact",
+   "question": "What is the minimum Android version for Project-13?",
+   "raw_top": "The Project-13 mobile app now requires Android 12.",
+   "raw_current": true,
+   "atlas_top": "The Project-13 mobile app now requires Android 12.",
+   "atlas_current": true
+  },
+  {
+   "case": "bench14:fact",
+   "question": "How many approvals does a Project-14 review need?",
+   "raw_top": "Project-14 reviews now need two approvals.",
+   "raw_current": true,
+   "atlas_top": "Project-14 reviews now need two approvals.",
+   "atlas_current": true
+  },
+  {
+   "case": "bench15:fact",
+   "question": "What is the default currency of Project-15?",
+   "raw_top": "The Project-15 default currency is USD.",
+   "raw_current": false,
+   "atlas_top": "Invoices for Project-07 are now sent on the 15th.",
+   "atlas_current": false
+  },
+  {
+   "case": "bench16:fact",
+   "question": "How often do Project-16 backups run?",
+   "raw_top": "Project-12 logs are kept for 30 days.",
+   "raw_current": false,
+   "atlas_top": "Project-12 log retention was cut to 7 days.",
+   "atlas_current": false
+  },
+  {
+   "case": "bench17:fact",
+   "question": "Where are the Project-17 docs?",
+   "raw_top": "The Project-17 docs were moved into the repository.",
+   "raw_current": true,
+   "atlas_top": "The Project-17 docs were moved into the repository.",
+   "atlas_current": true
+  },
+  {
+   "case": "bench18:fact",
+   "question": "From what order value is delivery free at Project-18?",
+   "raw_top": "Project-18 ships free delivery over 50 euros.",
+   "raw_current": false,
+   "atlas_top": "Project-18 raised the free delivery threshold to 80 euros.",
+   "atlas_current": true
+  },
+  {
+   "case": "bench19:fact",
+   "question": "How do users log in to Project-19?",
+   "raw_top": "The Project-19 login uses passwords.",
+   "raw_current": false,
+   "atlas_top": "Project-19 login switched to passkeys only.",
+   "atlas_current": true
+  }
+ ]
+}

@@ -1,0 +1,485 @@
+{
+ "recorded": "2026-12-25T09:40:10+00:00",
+ "steps": [
+  {
+   "chapter": "problem",
+   "actor": "meko",
+   "call": "memory_search(\"Who runs Orion ads?\")",
+   "result": [
+    {
+     "memory": "Agency North runs Orion ads.",
+     "score": 0.4199681292810495
+    },
+    {
+     "memory": "The Agency North contract ended; Orion ads are run in-house.",
+     "score": 0.37118829509419465
+    }
+   ],
+   "ms": 947,
+   "note": "Plain memory search. Both statements are stored; see which one comes first."
+  },
+  {
+   "chapter": "share",
+   "actor": "claude",
+   "call": "remember(subject=\"orion:ads\", fact=\"Agency North runs Orion ads.\", source=\"kickoff notes\", observed=\"2026-01-10\")",
+   "result": {
+    "outcome": "stored",
+    "record": {
+     "id": "35136059-2908-4428-9dc8-c6243d01ac72",
+     "subject": "orion:ads",
+     "fact": "Agency North runs Orion ads.",
+     "author": "claude_code:orion",
+     "source": "kickoff notes",
+     "observed": "2026-01-10",
+     "status": "private",
+     "approved_by": null,
+     "history": []
+    },
+    "conflicts": []
+   },
+   "ms": 4231,
+   "note": "A new fact starts private to its author."
+  },
+  {
+   "chapter": "share",
+   "actor": "codex",
+   "call": "recall(query=\"Who runs Orion ads?\")",
+   "result": {
+    "records": [],
+    "conflicts": []
+   },
+   "ms": 4006,
+   "note": "Codex cannot see it: nobody approved it yet."
+  },
+  {
+   "chapter": "share",
+   "actor": "human",
+   "call": "atlas-recall approve 35136059-2908-4428-9dc8-c6243d01ac72 --by reviewer",
+   "result": {
+    "outcome": "approved",
+    "record": {
+     "id": "68e5abda-fdb7-46ed-8de0-55808d3cb90f",
+     "subject": "orion:ads",
+     "fact": "Agency North runs Orion ads.",
+     "author": "claude_code:orion",
+     "source": "kickoff notes",
+     "observed": "2026-01-10",
+     "status": "shared",
+     "approved_by": "reviewer",
+     "history": [],
+     "promoted": "2a6641eb-33ce-4af3-a3ce-86504106b992"
+    }
+   },
+   "ms": 10551,
+   "note": "A human decides what the team sees."
+  },
+  {
+   "chapter": "share",
+   "actor": "codex",
+   "call": "recall(query=\"Who runs Orion ads?\")",
+   "result": {
+    "records": [
+     {
+      "id": "68e5abda-fdb7-46ed-8de0-55808d3cb90f",
+      "subject": "orion:ads",
+      "fact": "Agency North runs Orion ads.",
+      "author": "claude_code:orion",
+      "source": "kickoff notes",
+      "observed": "2026-01-10",
+      "status": "shared",
+      "approved_by": "reviewer",
+      "promoted": "2a6641eb-33ce-4af3-a3ce-86504106b992"
+     }
+    ],
+    "conflicts": []
+   },
+   "ms": 2688,
+   "note": "Same fact, another tool, with author and source."
+  },
+  {
+   "chapter": "change",
+   "actor": "claude",
+   "call": "remember(subject=\"orion:ads\", fact=\"The Agency North contract ended; Orion ads are run in-house.\", source=\"termination notice\", observed=\"2026-06-20\", evidence=\"From 1 December 2026 the Orion team runs all paid advertising in-house.\")",
+   "result": {
+    "outcome": "superseded",
+    "record": {
+     "id": "bc6d4237-0015-486e-ac6d-b5c773376044",
+     "subject": "orion:ads",
+     "fact": "The Agency North contract ended; Orion ads are run in-house.",
+     "author": "claude_code:orion",
+     "source": "termination notice",
+     "observed": "2026-06-20",
+     "status": "private",
+     "approved_by": null,
+     "history": [
+      {
+       "fact": "Agency North runs Orion ads.",
+       "author": "claude_code:orion",
+       "source": "kickoff notes",
+       "observed": "2026-01-10",
+       "approved_by": "reviewer",
+       "replaced_at": "2026-12-25T09:38:32.160556+00:00"
+      }
+     ],
+     "evidence": "87ef15e74b394b02d1d2370f06d46001a04b44cc4e226ffa0e0b15ad83c659e1"
+    },
+    "conflicts": []
+   },
+   "ms": 3736,
+   "note": "The fact changed. The correction also waits for approval."
+  },
+  {
+   "chapter": "change",
+   "actor": "codex",
+   "call": "recall(query=\"Who runs Orion ads?\")",
+   "result": {
+    "records": [
+     {
+      "id": "68e5abda-fdb7-46ed-8de0-55808d3cb90f",
+      "subject": "orion:ads",
+      "fact": "Agency North runs Orion ads.",
+      "author": "claude_code:orion",
+      "source": "kickoff notes",
+      "observed": "2026-01-10",
+      "status": "shared",
+      "approved_by": "reviewer",
+      "promoted": "2a6641eb-33ce-4af3-a3ce-86504106b992"
+     }
+    ],
+    "conflicts": []
+   },
+   "ms": 3711,
+   "note": "Until approval the team keeps the last approved answer."
+  },
+  {
+   "chapter": "change",
+   "actor": "human",
+   "call": "atlas-recall pending",
+   "result": [
+    {
+     "id": "bc6d4237-0015-486e-ac6d-b5c773376044",
+     "subject": "orion:ads",
+     "fact": "The Agency North contract ended; Orion ads are run in-house.",
+     "author": "claude_code:orion",
+     "source": "termination notice",
+     "observed": "2026-06-20",
+     "status": "private",
+     "approved_by": null,
+     "history": [
+      {
+       "fact": "Agency North runs Orion ads.",
+       "author": "claude_code:orion",
+       "source": "kickoff notes",
+       "observed": "2026-01-10",
+       "approved_by": "reviewer",
+       "replaced_at": "2026-12-25T09:38:32.160556+00:00"
+      }
+     ],
+     "evidence": "87ef15e74b394b02d1d2370f06d46001a04b44cc4e226ffa0e0b15ad83c659e1",
+     "evidence_text": "From 1 December 2026 the Orion team runs all paid advertising in-house.",
+     "documents": [
+      {
+       "document_id": "a5372434-adda-4ddf-8857-6a2f3c788933",
+       "passage": "Section: Orion ads: termination notice (synthetic)\n\nSection 1. The agreement between Orion and Agency North for paid advertising ends on 30 November 2026.\n\nSection 2. From 1 December 2026 the Orion team runs all paid advertising in-house. Agency North keeps read-only access to the ad accounts until 15 December 2026.\n\nSection 3. Invoices issued before the end date remain payable.",
+       "score": 1.0
+      }
+     ],
+     "replaces": [
+      {
+       "id": "68e5abda-fdb7-46ed-8de0-55808d3cb90f",
+       "subject": "orion:ads",
+       "fact": "Agency North runs Orion ads.",
+       "author": "claude_code:orion",
+       "source": "kickoff notes",
+       "observed": "2026-01-10",
+       "status": "shared",
+       "approved_by": "reviewer",
+       "history": [],
+       "promoted": "2a6641eb-33ce-4af3-a3ce-86504106b992"
+      }
+     ]
+    }
+   ],
+   "ms": 4738,
+   "note": "The reviewer sees the claim beside its original and the team's own document."
+  },
+  {
+   "chapter": "change",
+   "actor": "human",
+   "call": "atlas-recall approve bc6d4237-0015-486e-ac6d-b5c773376044 --by reviewer",
+   "result": {
+    "outcome": "approved",
+    "record": {
+     "id": "4f0f315e-f3a2-430b-9a86-1ad2c044a67e",
+     "subject": "orion:ads",
+     "fact": "The Agency North contract ended; Orion ads are run in-house.",
+     "author": "claude_code:orion",
+     "source": "termination notice",
+     "observed": "2026-06-20",
+     "status": "shared",
+     "approved_by": "reviewer",
+     "history": [
+      {
+       "fact": "Agency North runs Orion ads.",
+       "author": "claude_code:orion",
+       "source": "kickoff notes",
+       "observed": "2026-01-10",
+       "approved_by": "reviewer",
+       "replaced_at": "2026-12-25T09:38:32.160556+00:00"
+      }
+     ],
+     "evidence": "87ef15e74b394b02d1d2370f06d46001a04b44cc4e226ffa0e0b15ad83c659e1",
+     "promoted": "c540bf64-c2b6-43f3-a589-65b806916b5a"
+    }
+   },
+   "ms": 11608,
+   "note": "Approval replaces the old fact and keeps it in history."
+  },
+  {
+   "chapter": "change",
+   "actor": "member",
+   "call": "knowledgebase_search(\"Who runs Orion ads?\")",
+   "result": [
+    {
+     "chunk_text": "orion:ads: The Agency North contract ended; Orion ads are run in-house. (observed 2026-06-20, approved by reviewer)"
+    }
+   ],
+   "ms": 742,
+   "note": "The approved fact is now a shared learning: a teammate finds it without Atlas."
+  },
+  {
+   "chapter": "change",
+   "actor": "gemini",
+   "call": "recall(query=\"Who runs Orion ads?\")",
+   "result": {
+    "records": [
+     {
+      "id": "4f0f315e-f3a2-430b-9a86-1ad2c044a67e",
+      "subject": "orion:ads",
+      "fact": "The Agency North contract ended; Orion ads are run in-house.",
+      "author": "claude_code:orion",
+      "source": "termination notice",
+      "observed": "2026-06-20",
+      "status": "shared",
+      "approved_by": "reviewer",
+      "evidence": "87ef15e74b394b02d1d2370f06d46001a04b44cc4e226ffa0e0b15ad83c659e1",
+      "promoted": "c540bf64-c2b6-43f3-a589-65b806916b5a"
+     }
+    ],
+    "conflicts": []
+   },
+   "ms": 4158,
+   "note": "A third tool gets the current fact only."
+  },
+  {
+   "chapter": "change",
+   "actor": "gemini",
+   "call": "history(subject=\"orion:ads\")",
+   "result": {
+    "subject": "orion:ads",
+    "record": {
+     "id": "4f0f315e-f3a2-430b-9a86-1ad2c044a67e",
+     "subject": "orion:ads",
+     "fact": "The Agency North contract ended; Orion ads are run in-house.",
+     "author": "claude_code:orion",
+     "source": "termination notice",
+     "observed": "2026-06-20",
+     "status": "shared",
+     "approved_by": "reviewer",
+     "history": [
+      {
+       "fact": "Agency North runs Orion ads.",
+       "author": "claude_code:orion",
+       "source": "kickoff notes",
+       "observed": "2026-01-10",
+       "approved_by": "reviewer",
+       "replaced_at": "2026-12-25T09:38:32.160556+00:00"
+      }
+     ],
+     "evidence": "87ef15e74b394b02d1d2370f06d46001a04b44cc4e226ffa0e0b15ad83c659e1",
+     "promoted": "c540bf64-c2b6-43f3-a589-65b806916b5a"
+    },
+    "conflicts": []
+   },
+   "ms": 489,
+   "note": "The old fact is still there, dated and attributed."
+  },
+  {
+   "chapter": "dispute",
+   "actor": "codex",
+   "call": "remember(subject=\"orion:ads\", fact=\"Agency Bluefin runs Orion ads.\", source=\"chat rumour\", observed=\"2026-07-02\")",
+   "result": {
+    "outcome": "conflict",
+    "record": {
+     "id": "c2fb0dde-d0e6-4e31-a28c-60f61a8b7222",
+     "subject": "orion:ads",
+     "fact": "Agency Bluefin runs Orion ads.",
+     "author": "codex:orion",
+     "source": "chat rumour",
+     "observed": "2026-07-02",
+     "status": "conflict",
+     "approved_by": null,
+     "history": []
+    },
+    "conflicts": [
+     {
+      "subject": "orion:ads",
+      "authors": [
+       "claude_code:orion",
+       "codex:orion"
+      ],
+      "author": "codex:orion",
+      "record": {
+       "id": "c2fb0dde-d0e6-4e31-a28c-60f61a8b7222",
+       "subject": "orion:ads",
+       "fact": "Agency Bluefin runs Orion ads.",
+       "author": "codex:orion",
+       "source": "chat rumour",
+       "observed": "2026-07-02",
+       "status": "conflict",
+       "approved_by": null,
+       "history": []
+      }
+     }
+    ]
+   },
+   "ms": 7844,
+   "note": "Another agent disagrees. Nothing is overwritten."
+  },
+  {
+   "chapter": "dispute",
+   "actor": "gemini",
+   "call": "recall(query=\"Who runs Orion ads?\")",
+   "result": {
+    "records": [
+     {
+      "id": "4f0f315e-f3a2-430b-9a86-1ad2c044a67e",
+      "subject": "orion:ads",
+      "fact": "The Agency North contract ended; Orion ads are run in-house.",
+      "author": "claude_code:orion",
+      "source": "termination notice",
+      "observed": "2026-06-20",
+      "status": "shared",
+      "approved_by": "reviewer",
+      "evidence": "87ef15e74b394b02d1d2370f06d46001a04b44cc4e226ffa0e0b15ad83c659e1",
+      "promoted": "c540bf64-c2b6-43f3-a589-65b806916b5a"
+     }
+    ],
+    "conflicts": [
+     {
+      "subject": "orion:ads",
+      "authors": [
+       "claude_code:orion",
+       "codex:orion"
+      ],
+      "author": "codex:orion"
+     }
+    ]
+   },
+   "ms": 2557,
+   "note": "The answer stands, with a warning that it is disputed."
+  },
+  {
+   "chapter": "dispute",
+   "actor": "human",
+   "call": "atlas-recall reject c2fb0dde-d0e6-4e31-a28c-60f61a8b7222",
+   "result": {
+    "outcome": "rejected",
+    "id": "c2fb0dde-d0e6-4e31-a28c-60f61a8b7222",
+    "subject": "orion:ads"
+   },
+   "ms": 11513,
+   "note": "The reviewer rejects the wrong claim."
+  },
+  {
+   "chapter": "dispute",
+   "actor": "gemini",
+   "call": "recall(query=\"Who runs Orion ads?\")",
+   "result": {
+    "records": [
+     {
+      "id": "4f0f315e-f3a2-430b-9a86-1ad2c044a67e",
+      "subject": "orion:ads",
+      "fact": "The Agency North contract ended; Orion ads are run in-house.",
+      "author": "claude_code:orion",
+      "source": "termination notice",
+      "observed": "2026-06-20",
+      "status": "shared",
+      "approved_by": "reviewer",
+      "evidence": "87ef15e74b394b02d1d2370f06d46001a04b44cc4e226ffa0e0b15ad83c659e1",
+      "promoted": "c540bf64-c2b6-43f3-a589-65b806916b5a"
+     }
+    ],
+    "conflicts": []
+   },
+   "ms": 1648,
+   "note": "Warning gone. The wrong claim never reached the team."
+  },
+  {
+   "chapter": "why",
+   "actor": "human",
+   "call": "atlas-recall why orion:ads",
+   "result": {
+    "subject": "orion:ads",
+    "decisions": [
+     {
+      "outcome": "stored",
+      "actor": "claude_code:orion",
+      "at": "2026-12-25T09:37:52+00:00",
+      "record": "35136059-2908-4428-9dc8-c6243d01ac72",
+      "observed": "2026-01-10",
+      "rule": "No visible record for this subject, so the fact waits as a private draft."
+     },
+     {
+      "outcome": "approved",
+      "actor": "reviewer",
+      "at": "2026-12-25T09:38:14+00:00",
+      "record": "68e5abda-fdb7-46ed-8de0-55808d3cb90f",
+      "author": "claude_code:orion",
+      "observed": "2026-01-10",
+      "rule": "A person approved this version; it is now shared."
+     },
+     {
+      "outcome": "superseded",
+      "actor": "claude_code:orion",
+      "at": "2026-12-25T09:38:33+00:00",
+      "record": "bc6d4237-0015-486e-ac6d-b5c773376044",
+      "observed": "2026-06-20",
+      "rule": "Same author with an equal or newer date: the older version moves to history."
+     },
+     {
+      "outcome": "approved",
+      "actor": "reviewer",
+      "at": "2026-12-25T09:39:01+00:00",
+      "record": "4f0f315e-f3a2-430b-9a86-1ad2c044a67e",
+      "author": "claude_code:orion",
+      "observed": "2026-06-20",
+      "replaced": [
+       "68e5abda-fdb7-46ed-8de0-55808d3cb90f"
+      ],
+      "rule": "A person approved this version; it is now shared."
+     },
+     {
+      "outcome": "conflict",
+      "actor": "codex:orion",
+      "at": "2026-12-25T09:39:26+00:00",
+      "record": "c2fb0dde-d0e6-4e31-a28c-60f61a8b7222",
+      "observed": "2026-07-02",
+      "rule": "Another author holds a different fact: a person must choose."
+     },
+     {
+      "outcome": "rejected",
+      "actor": "human",
+      "at": "2026-12-25T09:39:50+00:00",
+      "record": "c2fb0dde-d0e6-4e31-a28c-60f61a8b7222",
+      "author": "codex:orion",
+      "observed": "2026-07-02",
+      "rule": "A person rejected this version; it was removed."
+     }
+    ]
+   },
+   "ms": 3188,
+   "note": "Every decision is traceable: who decided what, and by which rule."
+  }
+ ]
+}

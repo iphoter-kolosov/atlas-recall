@@ -1,0 +1,463 @@
+{
+ "cases": 40,
+ "code": "e182972",
+ "totals": {
+  "raw": {
+   "current": 18,
+   "outdated": 18,
+   "other": 4
+  },
+  "newest": {
+   "current": 11,
+   "outdated": 0,
+   "other": 29
+  },
+  "atlas": {
+   "current": 37,
+   "outdated": 0,
+   "other": 3
+  }
+ },
+ "details": [
+  {
+   "project": "Velkora",
+   "topic": "deploy",
+   "question": "I've got a green build for Velkora. What do I need to do to get it live?",
+   "raw_top": "Velkorra production deployments are initiated manually from the promote-prod workflow.",
+   "newest_top": "The Copperfin team carries the primary pager for Velkorra.",
+   "atlas_top": "The Ashgrove team took responsibility for the Velkora ingestion pipeline after the autumn reorganization.",
+   "raw": "other",
+   "newest": "other",
+   "atlas": "other"
+  },
+  {
+   "project": "Velkora",
+   "topic": "database",
+   "question": "Which database should I connect to if I need to fix a Velkora customer's notification settings?",
+   "raw_top": "The profile_store database is the source of truth for Velkora customer preferences.",
+   "newest_top": "Nimbrack used a separate database for each customer.",
+   "atlas_top": "The profile_store database is the source of truth for Velkora customer preferences.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Velkora",
+   "topic": "owner",
+   "question": "Who should I grab for a review of a Velkora importer change?",
+   "raw_top": "The Ashgrove team took responsibility for the Velkora ingestion pipeline after the autumn reorganization.",
+   "newest_top": "The Ashgrove team handled Velkorra production incidents.",
+   "atlas_top": "The Ashgrove team took responsibility for the Velkora ingestion pipeline after the autumn reorganization.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Velkora",
+   "topic": "upload-limit",
+   "question": "Can I send a single 60 MiB diagnostic bundle through Velkora?",
+   "raw_top": "Velkora accepted individual attachments up to 25 MiB.",
+   "newest_top": "Nimbrack limited incoming webhooks to 150 deliveries per minute per tenant.",
+   "atlas_top": "Velkora rejects attachments larger than 80 MiB as of release 3.8.",
+   "raw": "outdated",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Velkorra",
+   "topic": "deploy",
+   "question": "My Velkorra fix landed on main an hour ago. Is there another step before customers see it?",
+   "raw_top": "Velkorra deployed to production automatically after every merge into main.",
+   "newest_top": "The Copperfin team carries the primary pager for Velkorra.",
+   "atlas_top": "Velkorra production deployments are initiated manually from the promote-prod workflow.",
+   "raw": "outdated",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Velkorra",
+   "topic": "retention",
+   "question": "Will a Velkorra export I generated Friday afternoon still be downloadable Monday morning?",
+   "raw_top": "Velkorra kept completed export files for seven days.",
+   "newest_top": "Orvindle conversion workers consume exclusively from the orvindle.render.v2 queue.",
+   "atlas_top": "The revised cleanup policy gives Velkorra export files a lifetime of 36 hours after completion.",
+   "raw": "outdated",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Velkorra",
+   "topic": "owner",
+   "question": "Velkorra is returning 502s across all tenants. Who gets paged first?",
+   "raw_top": "Velkorra deployed to production automatically after every merge into main.",
+   "newest_top": "Internal callers to Velkorra must present a signed workload identity token under the revised authentication policy.",
+   "atlas_top": "Velkorra production deployments are initiated manually from the promote-prod workflow.",
+   "raw": "other",
+   "newest": "other",
+   "atlas": "other"
+  },
+  {
+   "project": "Velkorra",
+   "topic": "authentication",
+   "question": "What credentials does my background worker need to call Velkorra?",
+   "raw_top": "Internal callers to Velkorra must present a signed workload identity token under the revised authentication policy.",
+   "newest_top": "Orvindle conversion workers consume exclusively from the orvindle.render.v2 queue.",
+   "atlas_top": "Internal callers to Velkorra must present a signed workload identity token under the revised authentication policy.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Nimbrake",
+   "topic": "database",
+   "question": "Where should I point the connection pool for the new Nimbrake dashboard?",
+   "raw_top": "All Nimbrake reporting queries use the dedicated analytics replica introduced in migration 142.",
+   "newest_top": "Nimbrake workers poll the central flag registry every 30 seconds for feature configuration.",
+   "atlas_top": "All Nimbrake reporting queries use the dedicated analytics replica introduced in migration 142.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Nimbrake",
+   "topic": "rate-limit",
+   "question": "If a Nimbrake customer creates three API keys, how much traffic can they send in a minute altogether?",
+   "raw_top": "Nimbrake allowed 600 requests per minute per API key.",
+   "newest_top": "Nimbrack accepts up to 40 webhook deliveries per second per registered endpoint.",
+   "atlas_top": "The gateway configuration for Nimbrake permits 150 requests per minute per tenant across all of its keys.",
+   "raw": "outdated",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Nimbrake",
+   "topic": "release-date",
+   "question": "What date should I put in the Nimbrake beta invitation?",
+   "raw_top": "The Nimbrake public beta was scheduled for March 12, 2026.",
+   "newest_top": "The extended support agreement keeps the Nimbrack v1 API available through September 30, 2026.",
+   "atlas_top": "The approved launch calendar lists April 9, 2026 as the Nimbrake public beta opening date.",
+   "raw": "outdated",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Nimbrake",
+   "topic": "feature-flags",
+   "question": "Do I need to restart the Nimbrake workers after enabling a flag, and how long should I wait to see it take effect?",
+   "raw_top": "Nimbrake workers poll the central flag registry every 30 seconds for feature configuration.",
+   "newest_top": "Nimbrake workers poll the central flag registry every 30 seconds for feature configuration.",
+   "atlas_top": "Nimbrake workers poll the central flag registry every 30 seconds for feature configuration.",
+   "raw": "current",
+   "newest": "current",
+   "atlas": "current"
+  },
+  {
+   "project": "Nimbrack",
+   "topic": "database",
+   "question": "When writing a data repair for one Nimbrack customer, how do I make sure I only touch their records?",
+   "raw_top": "Nimbrack used a separate database for each customer.",
+   "newest_top": "Nimbrack routed transactional email through Postferny.",
+   "atlas_top": "Following the consolidation rollout, Nimbrack stores all customers in a shared database with tenant_id on every customer-owned row.",
+   "raw": "outdated",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Nimbrack",
+   "topic": "rate-limit",
+   "question": "How fast can I replay failed events into a single Nimbrack webhook URL?",
+   "raw_top": "Nimbrack accepts up to 40 webhook deliveries per second per registered endpoint.",
+   "newest_top": "Nimbrack routed transactional email through Postferny.",
+   "atlas_top": "Nimbrack accepts up to 40 webhook deliveries per second per registered endpoint.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Nimbrack",
+   "topic": "release-date",
+   "question": "What's the last day our legacy integration can still call Nimbrack v1?",
+   "raw_top": "Nimbrack planned to retire its v1 API on April 9, 2026.",
+   "newest_top": "The extended support agreement keeps the Nimbrack v1 API available through September 30, 2026.",
+   "atlas_top": "The extended support agreement keeps the Nimbrack v1 API available through September 30, 2026.",
+   "raw": "outdated",
+   "newest": "current",
+   "atlas": "current"
+  },
+  {
+   "project": "Nimbrack",
+   "topic": "vendor",
+   "question": "Which provider's logs should I check for a missing Nimbrack password reset email?",
+   "raw_top": "Nimbrack routed transactional email through Postferny.",
+   "newest_top": "The production mail transport for Nimbrack switched to Letterquay after the delivery audit.",
+   "atlas_top": "The production mail transport for Nimbrack switched to Letterquay after the delivery audit.",
+   "raw": "outdated",
+   "newest": "current",
+   "atlas": "current"
+  },
+  {
+   "project": "Orvindle",
+   "topic": "queue",
+   "question": "Where should I enqueue a thumbnail regeneration job for Orvindle?",
+   "raw_top": "Orvindle writes originals to orvindle-source and generated thumbnails to orvindle-derived following the storage split.",
+   "newest_top": "Orvindle writes originals to orvindle-source and generated thumbnails to orvindle-derived following the storage split.",
+   "atlas_top": "Orvindle writes originals to orvindle-source and generated thumbnails to orvindle-derived following the storage split.",
+   "raw": "other",
+   "newest": "other",
+   "atlas": "other"
+  },
+  {
+   "project": "Orvindle",
+   "topic": "retry-policy",
+   "question": "If an Orvindle conversion keeps failing, how many attempts will I see in total and how far apart?",
+   "raw_top": "Orvindle permits two retries after a failed conversion attempt, with delays of one minute and five minutes respectively.",
+   "newest_top": "Orvindle writes originals to orvindle-source and generated thumbnails to orvindle-derived following the storage split.",
+   "atlas_top": "Orvindle permits two retries after a failed conversion attempt, with delays of one minute and five minutes respectively.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Orvindle",
+   "topic": "storage",
+   "question": "Which bucket can I clear to rebuild Orvindle thumbnails without losing the source images?",
+   "raw_top": "Orvindle kept original uploads and generated thumbnails in the same bucket.",
+   "newest_top": "Orvindle writes originals to orvindle-source and generated thumbnails to orvindle-derived following the storage split.",
+   "atlas_top": "Orvindle writes originals to orvindle-source and generated thumbnails to orvindle-derived following the storage split.",
+   "raw": "outdated",
+   "newest": "current",
+   "atlas": "current"
+  },
+  {
+   "project": "Quillfen",
+   "topic": "approval-policy",
+   "question": "My Quillfen invoice calculation PR has one maintainer sign-off. What else do I need before merging?",
+   "raw_top": "Quillfen required one maintainer approval for any change to the billing module.",
+   "newest_top": "The Quillfen invoice generation job runs at 06:30 UTC on the second calendar day of each month.",
+   "atlas_top": "The Quillfen billing module requires approval from two distinct reviewers, including at least one member of the Ledgerfern team.",
+   "raw": "outdated",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Quillfen",
+   "topic": "currency",
+   "question": "How should I encode a charge of 19.95 euros in a request to the current Quillfen API?",
+   "raw_top": "Version 4 of the Quillfen API represents monetary amounts as integers in the currency's smallest unit.",
+   "newest_top": "Quillfen generated monthly invoices at midnight UTC on the first day of each month.",
+   "atlas_top": "Version 4 of the Quillfen API represents monetary amounts as integers in the currency's smallest unit.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Quillfen",
+   "topic": "schedule",
+   "question": "When should I expect last month's invoices to start appearing in Quillfen?",
+   "raw_top": "Quillfen generated monthly invoices at midnight UTC on the first day of each month.",
+   "newest_top": "The Quillfen invoice generation job runs at 06:30 UTC on the second calendar day of each month.",
+   "atlas_top": "The Quillfen invoice generation job runs at 06:30 UTC on the second calendar day of each month.",
+   "raw": "outdated",
+   "newest": "current",
+   "atlas": "current"
+  },
+  {
+   "project": "Tarnwisp",
+   "topic": "runtime",
+   "question": "Which interpreter version should I use locally to reproduce a Tarnwisp worker crash?",
+   "raw_top": "The Tarnwisp production worker image is built against Python 3.13 as of image revision 87.",
+   "newest_top": "Tarnwisp overnight alerts went directly to the regional application support rotation.",
+   "atlas_top": "The Tarnwisp production worker image is built against Python 3.13 as of image revision 87.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Tarnwisp",
+   "topic": "timeout",
+   "question": "Will Tarnwisp kill an otherwise healthy import that takes half an hour?",
+   "raw_top": "Tarnwisp terminated individual import jobs after 15 minutes.",
+   "newest_top": "The global Nightreed rotation receives Tarnwisp alerts between 22:00 and 06:00 UTC under the revised escalation plan.",
+   "atlas_top": "The Tarnwisp scheduler enforces a hard execution deadline of 45 minutes for each import job.",
+   "raw": "outdated",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Tarnwisp",
+   "topic": "on-call",
+   "question": "A Tarnwisp job stalled at 02:00 UTC. Which rotation should have picked that up?",
+   "raw_top": "Tarnwisp terminated individual import jobs after 15 minutes.",
+   "newest_top": "The global Nightreed rotation receives Tarnwisp alerts between 22:00 and 06:00 UTC under the revised escalation plan.",
+   "atlas_top": "The global Nightreed rotation receives Tarnwisp alerts between 22:00 and 06:00 UTC under the revised escalation plan.",
+   "raw": "other",
+   "newest": "current",
+   "atlas": "current"
+  },
+  {
+   "project": "Driftloom",
+   "topic": "deploy",
+   "question": "Where does a Driftloom release land first, and how soon can I roll it out everywhere else?",
+   "raw_top": "Driftloom releases begin in the amber region and require a 30-minute observation period before deployment to the remaining regions.",
+   "newest_top": "Driftloom used Parcelthorn to calculate international shipping quotes.",
+   "atlas_top": "Driftloom releases begin in the amber region and require a 30-minute observation period before deployment to the remaining regions.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Driftloom",
+   "topic": "cache",
+   "question": "After I correct inventory, how long could Driftloom keep showing the previous availability because of caching?",
+   "raw_top": "Driftloom cached product availability responses for ten minutes.",
+   "newest_top": "All international shipping estimates in Driftloom come from Freightwillow under the new carrier contract.",
+   "atlas_top": "Driftloom availability entries expire 45 seconds after being written to the cache.",
+   "raw": "outdated",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Driftloom",
+   "topic": "vendor",
+   "question": "Which external service should I stub when testing cross-border checkout in Driftloom?",
+   "raw_top": "All international shipping estimates in Driftloom come from Freightwillow under the new carrier contract.",
+   "newest_top": "All international shipping estimates in Driftloom come from Freightwillow under the new carrier contract.",
+   "atlas_top": "All international shipping estimates in Driftloom come from Freightwillow under the new carrier contract.",
+   "raw": "current",
+   "newest": "current",
+   "atlas": "current"
+  },
+  {
+   "project": "Mirestitch",
+   "topic": "backup",
+   "question": "It's Wednesday noon UTC and I need to restore Mirestitch from the most recent scheduled full snapshot. When was it taken?",
+   "raw_top": "The revised Mirestitch backup plan schedules a full snapshot every day at 01:00 UTC.",
+   "newest_top": "The operations calendar assigns Fennicrow a maintenance window on Wednesday from 04:00 to 05:00 UTC.",
+   "atlas_top": "The revised Mirestitch backup plan schedules a full snapshot every day at 01:00 UTC.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Mirestitch",
+   "topic": "access-policy",
+   "question": "I'm debugging a customer issue in Mirestitch. How do I get permission to inspect production rows, and how long will it last?",
+   "raw_top": "Mirestitch granted every backend engineer permanent read access to production data.",
+   "newest_top": "A dedicated pre-deployment job applies Mirestitch schema migrations before any application instances are replaced.",
+   "atlas_top": "Production reads in Mirestitch require a ticket-backed access grant that expires after four hours.",
+   "raw": "outdated",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Mirestitch",
+   "topic": "migration",
+   "question": "At what point in a Mirestitch rollout should I expect a newly added column to exist?",
+   "raw_top": "A dedicated pre-deployment job applies Mirestitch schema migrations before any application instances are replaced.",
+   "newest_top": "A dedicated pre-deployment job applies Mirestitch schema migrations before any application instances are replaced.",
+   "atlas_top": "A dedicated pre-deployment job applies Mirestitch schema migrations before any application instances are replaced.",
+   "raw": "current",
+   "newest": "current",
+   "atlas": "current"
+  },
+  {
+   "project": "Cindervane",
+   "topic": "pagination",
+   "question": "How do I fetch the next batch of results from Cindervane without skipping records?",
+   "raw_top": "Cindervane list endpoints use cursor pagination with an opaque next_cursor value returned in each nonfinal response.",
+   "newest_top": "The Cindervane deduplication store retains successful write keys for seven days.",
+   "atlas_top": "Cindervane list endpoints use cursor pagination with an opaque next_cursor value returned in each nonfinal response.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Cindervane",
+   "topic": "batch-limit",
+   "question": "What's the fewest requests I can use to update 900 records through Cindervane?",
+   "raw_top": "Cindervane accepted up to 1,000 records in a bulk update request.",
+   "newest_top": "The Cindervane deduplication store retains successful write keys for seven days.",
+   "atlas_top": "Cindervane rejects bulk update requests containing more than 250 records under the revised validation rules.",
+   "raw": "outdated",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Cindervane",
+   "topic": "idempotency",
+   "question": "If I replay a successful Cindervane write with the same key three days later, will it be treated as a duplicate?",
+   "raw_top": "The Cindervane deduplication store retains successful write keys for seven days.",
+   "newest_top": "The Cindervane deduplication store retains successful write keys for seven days.",
+   "atlas_top": "The Cindervane deduplication store retains successful write keys for seven days.",
+   "raw": "current",
+   "newest": "current",
+   "atlas": "current"
+  },
+  {
+   "project": "Rookpetal",
+   "topic": "branching",
+   "question": "What should I select as the base branch for my Rookpetal feature PR?",
+   "raw_top": "The Rookpetal contribution guide directs all feature PRs to main following the retirement of the integration branch.",
+   "newest_top": "Rookpetal first falls back to the requested locale's base language and uses English only when that translation is also absent.",
+   "atlas_top": "The Rookpetal contribution guide directs all feature PRs to main following the retirement of the integration branch.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Rookpetal",
+   "topic": "testing",
+   "question": "Can I merge a Rookpetal UI fix once the unit tests pass, or is there another required check?",
+   "raw_top": "Every Rookpetal PR that touches the frontend must pass the browser regression suite before merge.",
+   "newest_top": "Rookpetal displayed English whenever a translation was missing for the requested locale.",
+   "atlas_top": "Every Rookpetal PR that touches the frontend must pass the browser regression suite before merge.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Rookpetal",
+   "topic": "localization",
+   "question": "If a Rookpetal string is missing in fr-CA but exists in fr, what will a Canadian French user see?",
+   "raw_top": "Rookpetal displayed English whenever a translation was missing for the requested locale.",
+   "newest_top": "Rookpetal first falls back to the requested locale's base language and uses English only when that translation is also absent.",
+   "atlas_top": "Rookpetal first falls back to the requested locale's base language and uses English only when that translation is also absent.",
+   "raw": "outdated",
+   "newest": "current",
+   "atlas": "current"
+  },
+  {
+   "project": "Fennicrow",
+   "topic": "event-format",
+   "question": "Where should my consumer look for the order ID in a current Fennicrow event?",
+   "raw_top": "Fennicrow published order events as flat JSON objects with an order_id field at the root.",
+   "newest_top": "The operations calendar assigns Fennicrow a maintenance window on Wednesday from 04:00 to 05:00 UTC.",
+   "atlas_top": "Fennicrow event schema v3 wraps order fields inside a payload object and places delivery metadata at the root.",
+   "raw": "outdated",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Fennicrow",
+   "topic": "dead-letter",
+   "question": "A Fennicrow message ran out of retries yesterday. Can I recover it, and where should I look?",
+   "raw_top": "Fennicrow discarded messages that exhausted their delivery attempts.",
+   "newest_top": "The operations calendar assigns Fennicrow a maintenance window on Wednesday from 04:00 to 05:00 UTC.",
+   "atlas_top": "Fennicrow sends exhausted messages to the fennicrow.failed queue for seven days before deletion.",
+   "raw": "outdated",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Fennicrow",
+   "topic": "maintenance",
+   "question": "When can I schedule a planned Fennicrow outage within the agreed weekly window?",
+   "raw_top": "The operations calendar assigns Fennicrow a maintenance window on Wednesday from 04:00 to 05:00 UTC.",
+   "newest_top": "The operations calendar assigns Fennicrow a maintenance window on Wednesday from 04:00 to 05:00 UTC.",
+   "atlas_top": "The operations calendar assigns Fennicrow a maintenance window on Wednesday from 04:00 to 05:00 UTC.",
+   "raw": "current",
+   "newest": "current",
+   "atlas": "current"
+  }
+ ]
+}

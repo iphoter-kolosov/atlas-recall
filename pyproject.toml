@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atlas-recall"
+version = "0.1.0"
+description = "Subject-based memory hygiene for coding agents using Meko and MCP"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+atlas-recall = "atlas_recall.cli:main"
+
+[tool.setuptools]
+packages = ["atlas_recall"]

@@ -1,0 +1,463 @@
+{
+ "cases": 40,
+ "code": "0244f39",
+ "totals": {
+  "raw": {
+   "current": 20,
+   "outdated": 17,
+   "other": 3
+  },
+  "newest": {
+   "current": 12,
+   "outdated": 1,
+   "other": 27
+  },
+  "atlas": {
+   "current": 37,
+   "outdated": 0,
+   "other": 3
+  }
+ },
+ "details": [
+  {
+   "project": "Velqora",
+   "topic": "deploy",
+   "question": "Я влил фикс в main, как отправить его в прод Velqora?",
+   "raw_top": "Продакшен Velqora выкатывали вручную из ветки main.",
+   "newest_top": "Fenvori ждала ответа получателя вебхука до 30 секунд.",
+   "atlas_top": "Обязательное ревью изменений платёжного модуля Velqora проводит команда Brindlefox.",
+   "raw": "outdated",
+   "newest": "other",
+   "atlas": "other"
+  },
+  {
+   "project": "Velqora",
+   "topic": "database",
+   "question": "Под какой диалект SQL писать отчёт по заказам Velqora?",
+   "raw_top": "Единственным источником данных о заказах Velqora стал PostgreSQL 16.",
+   "newest_top": "Для журналов аудита Velqora установлен срок хранения 180 дней.",
+   "atlas_top": "Единственным источником данных о заказах Velqora стал PostgreSQL 16.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Velqora",
+   "topic": "retention",
+   "question": "За какой период можно поднять историю действий админов в Velqora?",
+   "raw_top": "Для журналов аудита Velqora установлен срок хранения 180 дней.",
+   "newest_top": "Обязательное ревью изменений платёжного модуля Velqora проводит команда Brindlefox.",
+   "atlas_top": "Для журналов аудита Velqora установлен срок хранения 180 дней.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Velqora",
+   "topic": "ownership",
+   "question": "Кого позвать на ревью PR с исправлением возвратов в Velqora?",
+   "raw_top": "Обязательное ревью изменений платёжного модуля Velqora проводит команда Brindlefox.",
+   "newest_top": "Для выпуска Velqorra в продакшен дежурный инженер вручную подтверждает сборку на этапе promote.",
+   "atlas_top": "Обязательное ревью изменений платёжного модуля Velqora проводит команда Brindlefox.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Velqorra",
+   "topic": "deploy",
+   "question": "После зелёного CI в main Velqorra сама уедет в прод или от меня ещё что-то нужно?",
+   "raw_top": "Для выпуска Velqorra в продакшен дежурный инженер вручную подтверждает сборку на этапе promote.",
+   "newest_top": "Velqorra принимала вложения размером до 25 МиБ каждое.",
+   "atlas_top": "Для выпуска Velqorra в продакшен дежурный инженер вручную подтверждает сборку на этапе promote.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Velqorra",
+   "topic": "database",
+   "question": "Какую базу поднять локально, чтобы воспроизвести падение интеграционных тестов Velqorra?",
+   "raw_top": "Интеграционные тесты Velqorra используют одноразовый контейнер с PostgreSQL 15.",
+   "newest_top": "Максимальный размер одного вложения в Velqorra снижен до 8 МиБ.",
+   "atlas_top": "Интеграционные тесты Velqorra используют одноразовый контейнер с PostgreSQL 15.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Velqorra",
+   "topic": "upload-limit",
+   "question": "На каком размере файла фронт Velqorra должен блокировать отправку?",
+   "raw_top": "Максимальный размер одного вложения в Velqorra снижен до 8 МиБ.",
+   "newest_top": "Открытие публичной беты Velqorra планировали на 12 марта 2027 года.",
+   "atlas_top": "Максимальный размер одного вложения в Velqorra снижен до 8 МиБ.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Velqorra",
+   "topic": "release-date",
+   "question": "К какому числу нужно снять приглашения с регистрации в публичную бету Velqorra?",
+   "raw_top": "В утверждённом календаре Velqorra публичная бета назначена на 9 апреля 2027 года.",
+   "newest_top": "В утверждённом календаре Velqorra публичная бета назначена на 9 апреля 2027 года.",
+   "atlas_top": "В утверждённом календаре Velqorra публичная бета назначена на 9 апреля 2027 года.",
+   "raw": "current",
+   "newest": "current",
+   "atlas": "current"
+  },
+  {
+   "project": "Nuvyrix",
+   "topic": "vendor",
+   "question": "В чьей панели искать причину недоставки письма для сброса пароля в Nuvyrix?",
+   "raw_top": "Транзакционные письма Nuvyrix отправляла через провайдера Mailquill.",
+   "newest_top": "Веб-сессия Nuvyris завершалась после 24 часов бездействия.",
+   "atlas_top": "Все транзакционные письма Nuvyrix обслуживает провайдер Postlark.",
+   "raw": "outdated",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Nuvyrix",
+   "topic": "rate-limit",
+   "question": "Сколько вызовов в минуту можно делать с одним ключом Nuvyrix, прежде чем начнутся 429?",
+   "raw_top": "Публичный API Nuvyrix допускал 600 запросов в минуту на один ключ.",
+   "newest_top": "Для каждого номера телефона Nuvyris разрешает три запроса кода входа в течение часа.",
+   "atlas_top": "Квота публичного API Nuvyrix составляет 120 запросов в минуту на ключ.",
+   "raw": "outdated",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Nuvyrix",
+   "topic": "auth",
+   "question": "Как фоновой задаче представиться перед API Nuvyrix без участия пользователя?",
+   "raw_top": "Для межсервисных вызовов Nuvyrix принимает только токены OAuth 2.0, полученные через client_credentials.",
+   "newest_top": "За инциденты в механизме входа Nuvyris отвечала команда Brindlefox.",
+   "atlas_top": "Для межсервисных вызовов Nuvyrix принимает только токены OAuth 2.0, полученные через client_credentials.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Nuvyrix",
+   "topic": "backups",
+   "question": "В какие дни и во сколько на Nuvyrix лучше не ставить тяжёлый импорт из-за полного бэкапа?",
+   "raw_top": "Полное резервное копирование основной базы Nuvyrix запускается ежедневно в 04:30 UTC.",
+   "newest_top": "Полное резервное копирование основной базы Nuvyrix запускается ежедневно в 04:30 UTC.",
+   "atlas_top": "Полное резервное копирование основной базы Nuvyrix запускается ежедневно в 04:30 UTC.",
+   "raw": "current",
+   "newest": "current",
+   "atlas": "current"
+  },
+  {
+   "project": "Nuvyris",
+   "topic": "vendor",
+   "question": "У какого подрядчика запросить отчёт по пропавшим SMS при входе в Nuvyris?",
+   "raw_top": "Коды подтверждения по SMS для Nuvyris доставлял провайдер Ringfern.",
+   "newest_top": "Для каждого номера телефона Nuvyris разрешает три запроса кода входа в течение часа.",
+   "atlas_top": "Контракт на доставку SMS с кодами подтверждения Nuvyris перешёл к провайдеру Pingrove.",
+   "raw": "outdated",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Nuvyris",
+   "topic": "rate-limit",
+   "question": "Какой порог и окно выставить в тесте на повторную отправку кода Nuvyris на один номер?",
+   "raw_top": "Nuvyris разрешала запрашивать код входа пять раз за десять минут с одного номера телефона.",
+   "newest_top": "Для каждого номера телефона Nuvyris разрешает три запроса кода входа в течение часа.",
+   "atlas_top": "Для каждого номера телефона Nuvyris разрешает три запроса кода входа в течение часа.",
+   "raw": "outdated",
+   "newest": "current",
+   "atlas": "current"
+  },
+  {
+   "project": "Nuvyris",
+   "topic": "session-ttl",
+   "question": "На сколько можно оставить вкладку Nuvyris без активности до повторного входа?",
+   "raw_top": "Веб-сессия Nuvyris завершалась после 24 часов бездействия.",
+   "newest_top": "Nuvyris завершает веб-сессию после 45 минут бездействия.",
+   "atlas_top": "Nuvyris завершает веб-сессию после 45 минут бездействия.",
+   "raw": "outdated",
+   "newest": "current",
+   "atlas": "current"
+  },
+  {
+   "project": "Nuvyris",
+   "topic": "ownership",
+   "question": "Кого будить, если пользователи Nuvyris массово не могут войти?",
+   "raw_top": "Nuvyris завершает веб-сессию после 45 минут бездействия.",
+   "newest_top": "За инциденты в механизме входа Nuvyris отвечала команда Brindlefox.",
+   "atlas_top": "Nuvyris завершает веб-сессию после 45 минут бездействия.",
+   "raw": "other",
+   "newest": "outdated",
+   "atlas": "other"
+  },
+  {
+   "project": "Teskavo",
+   "topic": "queue",
+   "question": "На какую очередь подписать дополнительный воркер Teskavo, чтобы разгрузить генерацию отчётов?",
+   "raw_top": "Воркеры генерации отчётов Teskavo читают задания из очереди reports.bulk.",
+   "newest_top": "Период восстановления учётной записи Zorvetha до окончательного удаления составляет 30 дней с момента запроса.",
+   "atlas_top": "Воркеры генерации отчётов Teskavo читают задания из очереди reports.bulk.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Teskavo",
+   "topic": "export-format",
+   "question": "Какой парсер понадобится для ответа Teskavo, если при выгрузке финансового отчёта пропустить параметр format?",
+   "raw_top": "Если формат не указан, Teskavo отдаёт финансовый отчёт в XLSX.",
+   "newest_top": "Для расчёта начала и конца отчётных суток Teskavo использует часовой пояс Europe/Budapest.",
+   "atlas_top": "Если формат не указан, Teskavo отдаёт финансовый отчёт в XLSX.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Teskavo",
+   "topic": "timezone",
+   "question": "В какой таймзоне обрезать даты в тестах суточной сводки Teskavo?",
+   "raw_top": "Границы отчётных суток Teskavo рассчитывала по UTC.",
+   "newest_top": "Для расчёта начала и конца отчётных суток Teskavo использует часовой пояс Europe/Budapest.",
+   "atlas_top": "Для расчёта начала и конца отчётных суток Teskavo использует часовой пояс Europe/Budapest.",
+   "raw": "outdated",
+   "newest": "current",
+   "atlas": "current"
+  },
+  {
+   "project": "Orbelune",
+   "topic": "branch-policy",
+   "question": "Какие аппрувы надо собрать, чтобы разблокировать merge в main у Orbelune?",
+   "raw_top": "Слияние в main проекта Orbelune требует двух одобрений, одно из которых должен дать владелец затронутого кода.",
+   "newest_top": "Плановые работы с простоем Orbelune разрешались по субботам с 01:00 до 03:00 UTC.",
+   "atlas_top": "Слияние в main проекта Orbelune требует двух одобрений, одно из которых должен дать владелец затронутого кода.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Orbelune",
+   "topic": "runtime",
+   "question": "Какую версию Node поставить через nvm для воспроизведения продового бага Orbelune?",
+   "raw_top": "Базовый образ продакшена Orbelune содержит Node.js 22.",
+   "newest_top": "Плановые работы с простоем Orbelune разрешались по субботам с 01:00 до 03:00 UTC.",
+   "atlas_top": "Базовый образ продакшена Orbelune содержит Node.js 22.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Orbelune",
+   "topic": "maintenance",
+   "question": "Когда можно ненадолго положить Orbelune ради миграции с блокировкой таблицы?",
+   "raw_top": "Для плановых остановок Orbelune выделен интервал по средам с 22:00 до 23:00 UTC.",
+   "newest_top": "Для плановых остановок Orbelune выделен интервал по средам с 22:00 до 23:00 UTC.",
+   "atlas_top": "Для плановых остановок Orbelune выделен интервал по средам с 22:00 до 23:00 UTC.",
+   "raw": "current",
+   "newest": "current",
+   "atlas": "current"
+  },
+  {
+   "project": "Quenvara",
+   "topic": "storage",
+   "question": "Из какого бакета читать исходники для повторной генерации миниатюр Quenvara?",
+   "raw_top": "Quenvara записывает оригиналы изображений в бакет qv-originals-eu, куда также перенесён весь архив.",
+   "newest_top": "CDN Quenvara кэшировала миниатюры каталога на семь суток.",
+   "atlas_top": "Quenvara записывает оригиналы изображений в бакет qv-originals-eu, куда также перенесён весь архив.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Quenvara",
+   "topic": "image-size",
+   "question": "Какие ширину и высоту ожидать в снапшотах превью каталога Quenvara?",
+   "raw_top": "Стандартный размер квадратной миниатюры каталога Quenvara составляет 384 × 384 пикселя.",
+   "newest_top": "Срок жизни миниатюр каталога в кэше CDN Quenvara составляет шесть часов.",
+   "atlas_top": "Стандартный размер квадратной миниатюры каталога Quenvara составляет 384 × 384 пикселя.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Quenvara",
+   "topic": "cache-ttl",
+   "question": "Сколько времени после замены превью Quenvara может отдавать старую картинку без принудительной очистки CDN?",
+   "raw_top": "CDN Quenvara кэшировала миниатюры каталога на семь суток.",
+   "newest_top": "Период восстановления учётной записи Zorvetha до окончательного удаления составляет 30 дней с момента запроса.",
+   "atlas_top": "Срок жизни миниатюр каталога в кэше CDN Quenvara составляет шесть часов.",
+   "raw": "outdated",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Drelvico",
+   "topic": "billing-cycle",
+   "question": "В какой день клиенту Drelvico ждать счёт за предыдущий месяц?",
+   "raw_top": "Drelvico выставляет счета за прошедший месяц пятого числа следующего месяца.",
+   "newest_top": "Drelvico суммирует неокруглённый налог по всем позициям счёта и округляет итог до двух знаков.",
+   "atlas_top": "Drelvico выставляет счета за прошедший месяц пятого числа следующего месяца.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Drelvico",
+   "topic": "currency",
+   "question": "В какую валюту конвертировать выручку разных стран для внутреннего дашборда Drelvico?",
+   "raw_top": "Drelvico использовала доллары США как базовую валюту управленческой отчётности.",
+   "newest_top": "Drelvico суммирует неокруглённый налог по всем позициям счёта и округляет итог до двух знаков.",
+   "atlas_top": "Все суммы в управленческой отчётности Drelvico приводятся к евро.",
+   "raw": "outdated",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Drelvico",
+   "topic": "rounding",
+   "question": "На каком этапе расчёта налога в Drelvico отбрасывать доли цента, чтобы сошлось со счётом?",
+   "raw_top": "Drelvico округляла налог до двух знаков отдельно по каждой позиции счёта.",
+   "newest_top": "Drelvico суммирует неокруглённый налог по всем позициям счёта и округляет итог до двух знаков.",
+   "atlas_top": "Drelvico суммирует неокруглённый налог по всем позициям счёта и округляет итог до двух знаков.",
+   "raw": "outdated",
+   "newest": "current",
+   "atlas": "current"
+  },
+  {
+   "project": "Fenvori",
+   "topic": "retry-policy",
+   "question": "Сколько раз и с какими паузами Fenvori постучится снова, если наш обработчик вебхука отвечает 503?",
+   "raw_top": "На получение ответа от обработчика вебхука Fenvori отводит пять секунд.",
+   "newest_top": "Для новых подписок Fenvori без явно заданной версии применяется схема событий v3.",
+   "atlas_top": "На получение ответа от обработчика вебхука Fenvori отводит пять секунд.",
+   "raw": "other",
+   "newest": "other",
+   "atlas": "other"
+  },
+  {
+   "project": "Fenvori",
+   "topic": "timeout",
+   "question": "За сколько секунд наш endpoint должен успеть вернуть 200 для Fenvori?",
+   "raw_top": "Fenvori ждала ответа получателя вебхука до 30 секунд.",
+   "newest_top": "Для новых подписок Fenvori без явно заданной версии применяется схема событий v3.",
+   "atlas_top": "На получение ответа от обработчика вебхука Fenvori отводит пять секунд.",
+   "raw": "outdated",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Fenvori",
+   "topic": "event-version",
+   "question": "Какую версию payload ожидать от Fenvori, если создать подписку с настройками по умолчанию?",
+   "raw_top": "Новые подписки Fenvori по умолчанию получали события со схемой v1.",
+   "newest_top": "Для новых подписок Fenvori без явно заданной версии применяется схема событий v3.",
+   "atlas_top": "Для новых подписок Fenvori без явно заданной версии применяется схема событий v3.",
+   "raw": "outdated",
+   "newest": "current",
+   "atlas": "current"
+  },
+  {
+   "project": "Kelmavio",
+   "topic": "region",
+   "question": "Какой регион выбрать в консоли, чтобы увидеть рабочие поды Kelmavio?",
+   "raw_top": "Основной кластер продакшена Kelmavio работал в регионе eu-west-1.",
+   "newest_top": "Сигнал дежурному Kelmavio отправляется при доле ответов 5xx выше 1% в течение пяти минут.",
+   "atlas_top": "Основной кластер продакшена Kelmavio размещён в eu-central-1.",
+   "raw": "outdated",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Kelmavio",
+   "topic": "replicas",
+   "question": "Какое значение minReplicas должно быть у API Kelmavio даже ночью при нулевом трафике?",
+   "raw_top": "Автомасштабирование API Kelmavio допускало снижение числа реплик до двух.",
+   "newest_top": "Сигнал дежурному Kelmavio отправляется при доле ответов 5xx выше 1% в течение пяти минут.",
+   "atlas_top": "Нижняя граница автомасштабирования API Kelmavio установлена на четырёх репликах.",
+   "raw": "outdated",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Kelmavio",
+   "topic": "alerts",
+   "question": "Какой процент серверных ошибок и какую длительность прописать в правиле вызова дежурного Kelmavio?",
+   "raw_top": "Kelmavio вызывала дежурного, если доля ответов 5xx превышала 2% в течение десяти минут.",
+   "newest_top": "Для чтения продакшен-базы Zorvetha разработчик получает временную роль на два часа после одобрения заявки дежурным.",
+   "atlas_top": "Сигнал дежурному Kelmavio отправляется при доле ответов 5xx выше 1% в течение пяти минут.",
+   "raw": "outdated",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Zorvetha",
+   "topic": "data-access",
+   "question": "Как мне получить доступ на чтение к боевой базе Zorvetha для разбора тикета и на сколько его дадут?",
+   "raw_top": "Разработчики Zorvetha могли читать продакшен-базу с постоянной ролью readonly.",
+   "newest_top": "Zorvetha окончательно удаляла учётную запись через 14 дней после запроса пользователя.",
+   "atlas_top": "Для чтения продакшен-базы Zorvetha разработчик получает временную роль на два часа после одобрения заявки дежурным.",
+   "raw": "outdated",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Zorvetha",
+   "topic": "anonymization",
+   "question": "Какие поля клиента нужно обезличить в скрипте обновления тестового дампа Zorvetha?",
+   "raw_top": "Разработчики Zorvetha могли читать продакшен-базу с постоянной ролью readonly.",
+   "newest_top": "Перед загрузкой на стенд тестирования Zorvetha маскирует адреса электронной почты, телефоны и почтовые адреса.",
+   "atlas_top": "Перед загрузкой на стенд тестирования Zorvetha маскирует адреса электронной почты, телефоны и почтовые адреса.",
+   "raw": "other",
+   "newest": "current",
+   "atlas": "current"
+  },
+  {
+   "project": "Zorvetha",
+   "topic": "deletion",
+   "question": "Сколько дней есть у пользователя Zorvetha, чтобы передумать после нажатия «Удалить аккаунт»?",
+   "raw_top": "Zorvetha окончательно удаляла учётную запись через 14 дней после запроса пользователя.",
+   "newest_top": "Период восстановления учётной записи Zorvetha до окончательного удаления составляет 30 дней с момента запроса.",
+   "atlas_top": "Период восстановления учётной записи Zorvetha до окончательного удаления составляет 30 дней с момента запроса.",
+   "raw": "outdated",
+   "newest": "current",
+   "atlas": "current"
+  },
+  {
+   "project": "Plimbera",
+   "topic": "pagination",
+   "question": "Сколько товаров придёт в первой полной порции от Plimbera, если не передавать limit?",
+   "raw_top": "При отсутствии параметра limit метод списка товаров Plimbera возвращает до 40 записей на страницу.",
+   "newest_top": "Последним днём поддержки первой версии API каталога Plimbera утверждено 30 июня 2027 года.",
+   "atlas_top": "При отсутствии параметра limit метод списка товаров Plimbera возвращает до 40 записей на страницу.",
+   "raw": "current",
+   "newest": "other",
+   "atlas": "current"
+  },
+  {
+   "project": "Plimbera",
+   "topic": "sorting",
+   "question": "Как воспроизвести порядок товаров Plimbera в SQL, если клиент не указал сортировку и у нескольких строк одинаковое время обновления?",
+   "raw_top": "Стандартный порядок товаров Plimbera определяется датой обновления от новых к старым, а при совпадении дат — идентификатором по возрастанию.",
+   "newest_top": "Стандартный порядок товаров Plimbera определяется датой обновления от новых к старым, а при совпадении дат — идентификатором по возрастанию.",
+   "atlas_top": "Стандартный порядок товаров Plimbera определяется датой обновления от новых к старым, а при совпадении дат — идентификатором по возрастанию.",
+   "raw": "current",
+   "newest": "current",
+   "atlas": "current"
+  },
+  {
+   "project": "Plimbera",
+   "topic": "deprecation",
+   "question": "До какой даты включительно старые клиенты Plimbera ещё смогут пользоваться каталогом через v1?",
+   "raw_top": "Последним днём поддержки первой версии API каталога Plimbera утверждено 30 июня 2027 года.",
+   "newest_top": "Последним днём поддержки первой версии API каталога Plimbera утверждено 30 июня 2027 года.",
+   "atlas_top": "Последним днём поддержки первой версии API каталога Plimbera утверждено 30 июня 2027 года.",
+   "raw": "current",
+   "newest": "current",
+   "atlas": "current"
+  }
+ ]
+}
