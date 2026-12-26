@@ -5,6 +5,8 @@ Meko account. It keeps a current answer per subject, tracks revisions and sends
 disagreements to a human. Meko holds all durable state. The runtime has no
 third-party dependencies.
 
+**Tool swap, end to end** (26 December 2026, `demo/video/live.py`): the team's error format changed; Claude Code saved the new rule, a human approved it, and Codex, asked only to implement `handle_not_found` "following our API standard", recalled the rule with its author and approver and wrote the function with `title`, `status` and `trace_id`. Before approval the new rule is invisible to other agents.
+
 ## Why resolve search results?
 
 On 23 December 2026, Meko stored both “ads are run by Agency North” and
@@ -36,8 +38,6 @@ We then made an exactly named project outrank look-alikes and re-ran the same ca
 **Real agents** (26 December 2026, `demo/agent_bench.py`): headless Claude Code (Haiku and Sonnet) wrote code for 8 changed team standards. Current standard followed: 5/16 with no memory, 16/16 with Meko search or Atlas when notes are dated; with undated notes 14/16 with search and 16/16 with Atlas. Small sample.
 
 **Live demo:** <https://iphoter-kolosov.github.io/atlas-recall/> (also `demo/stand/index.html`; a replay of a recorded live run; `demo/record.py` re-records it, `demo/stand/build.py` rebuilds the page).
-
-**Tool swap:** a fact written by Claude Code was invisible to Codex until a human approved it, then Codex got it with author and source.
 
 ## Install
 
