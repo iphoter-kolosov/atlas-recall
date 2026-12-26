@@ -23,7 +23,7 @@ OLD = "Agency North runs Orion ads."
 NEW = "The Agency North contract ended; Orion ads are run in-house."
 RIVAL = "Agency Bluefin runs Orion ads."
 DOCUMENT = ROOT / "demo" / "docs" / "orion-termination-notice.md"
-EVIDENCE = "From 1 December 2026 the Orion team runs all paid advertising in-house."
+EVIDENCE = "From 1 June 2026 the Orion team runs all paid advertising in-house."
 SWITCHES = {"ATLAS_RECALL_DOCS": "1", "ATLAS_RECALL_TRACES": "1", "ATLAS_RECALL_LEARNINGS": "1"}
 steps = []
 
