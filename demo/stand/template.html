@@ -24,7 +24,7 @@ body.film .grid{zoom:1.28}body.film #bench{display:none}body.film pre{font-size:
 <main id="main"></main>
 <script>
 const RUN=__RUN__, BENCH=__BENCH__;
-const NAMES={meko:'Meko search alone',claude:'Claude Code',codex:'Codex',gemini:'Gemini CLI',human:'Human reviewer',member:'Teammate without Atlas'};
+const NAMES={meko:'Meko search alone',claude:'Claude Code',codex:'Codex',gemini:'Third agent (scripted)',human:'Human reviewer',member:'Teammate without Atlas'};
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function stateAt(n){let shared=null,pending=null,dispute=null,history=[];
  for(const s of RUN.steps.slice(0,n+1)){const r=s.result;

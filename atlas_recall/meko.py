@@ -43,9 +43,11 @@ PROTOCOL = "2025-06-18"
 class MekoError(RecallError):
     """Sanitized upstream failure. Meko responses may contain facts or credentials."""
 
-    def __init__(self, message: str, *, status: int | None = None):
+    def __init__(self, message: str, *, status: int | None = None, lost: bool = False):
         super().__init__(message)
         self.status = status
+        # No reply at all (timeout or broken connection): a read may be asked again.
+        self.lost = lost
 
 
 def load_api_key() -> str:
@@ -206,7 +208,7 @@ class MekoStore:
         except (URLError, TimeoutError) as exc:
             reason = getattr(exc, "reason", exc)
             detail = "timeout" if isinstance(reason, TimeoutError) else "connection failure"
-            raise MekoError(f"Meko {operation} failed: {detail}") from None
+            raise MekoError(f"Meko {operation} failed: {detail}", lost=True) from None
         except (OSError, HTTPException, ValueError):
             raise MekoError(f"Meko {operation} transport or response error") from None
 
@@ -219,7 +221,16 @@ class MekoStore:
         })
         self._protocol = required(hello.get("protocolVersion"), "Meko protocol version")
         self._post("notifications/initialized", {}, notification=True)
-        created = self._call("conversation_create", agent_id=self.agent, title="Atlas Recall")
+        # Meko sometimes fails the first call of a session. A second, empty
+        # conversation costs nothing, unlike a repeated add.
+        for delay in (*RETRY_DELAYS, None):
+            try:
+                created = self._call("conversation_create", agent_id=self.agent, title="Atlas Recall")
+                break
+            except MekoError:
+                if delay is None:
+                    raise
+                time.sleep(delay)
         self._conversation = required(created.get("id"), "Meko conversation id")
 
     def _call(self, tool: str, **arguments) -> dict:
@@ -235,7 +246,10 @@ class MekoStore:
                 result = self._post("tools/call", {"name": tool, "arguments": arguments})
                 break
             except MekoError as exc:
-                if delay is None or exc.status not in TRANSIENT_HTTP:
+                # A cold start reads every record one by one, so a single lost
+                # reply there must not fail the whole request.
+                lost = exc.lost and tool == "memory_get_by_id"
+                if delay is None or not (lost or exc.status in TRANSIENT_HTTP):
                     raise
                 logging.getLogger(__name__).warning("%s; retrying in %ss", exc, delay)
                 time.sleep(delay)

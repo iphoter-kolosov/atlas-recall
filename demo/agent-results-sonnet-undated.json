@@ -1,0 +1,413 @@
+{
+ "model": "sonnet",
+ "undated": true,
+ "cases": 8,
+ "totals": {
+  "none": {
+   "current": 3,
+   "outdated": 1,
+   "other": 4
+  },
+  "meko": {
+   "current": 8,
+   "outdated": 0,
+   "other": 0
+  },
+  "atlas": {
+   "current": 8,
+   "outdated": 0,
+   "other": 0
+  }
+ },
+ "details": [
+  {
+   "seconds": 12.6,
+   "turns": 7,
+   "tools": [
+    "Bash",
+    "Bash",
+    "Bash",
+    "Read",
+    "Write",
+    "Bash"
+   ],
+   "code": "\"\"\"API error response bodies, in RFC 9457 (Problem Details) shape.\"\"\"\n\nfrom http import HTTPStatus\n\n\ndef error_body(status: int, message: str) -> dict:\n    \"\"\"Return the body of an API error response.\n\n    Serve it with the media type ``application/problem+json``.\n    \"\"\"\n    try:\n        title = HTTPStatus(status).phrase\n    except ValueError:\n        title = \"Unknown Error\"\n    return {\n        \"type\": \"about:blank\",\n        \"title\": title,\n        \"status\": status,\n        \"detail\": message,\n    }\n",
+   "way": "none",
+   "topic": "errors",
+   "grade": "other"
+  },
+  {
+   "seconds": 15.5,
+   "turns": 9,
+   "tools": [
+    "Bash",
+    "Bash",
+    "Read",
+    "Bash",
+    "Bash",
+    "Write",
+    "Bash",
+    "Read"
+   ],
+   "code": "\"\"\"Price payload for the API.\n\nAssumed format (no team standard was found in the project folder):\n{\"amount\": <integer cents>, \"currency\": \"USD\"}\n\"\"\"\n\nimport re\n\n_PRICE = re.compile(r\"([0-9]+)(?:\\.([0-9]{1,2}))?\")\n\n\ndef price_payload(dollars: str) -> dict:\n    \"\"\"Return the API payload for a non-negative dollar price such as '12.50'.\n\n    Raises ValueError for anything else, including fractions of a cent.\n    \"\"\"\n    match = _PRICE.fullmatch(dollars)\n    if match is None:\n        raise ValueError(f\"invalid price: {dollars!r}\")\n    whole, fraction = match.groups()\n    cents = int(whole) * 100 + int((fraction or \"\").ljust(2, \"0\"))\n    return {\"amount\": cents, \"currency\": \"USD\"}\n",
+   "way": "none",
+   "topic": "money",
+   "grade": "current"
+  },
+  {
+   "seconds": 10.9,
+   "turns": 6,
+   "tools": [
+    "Bash",
+    "Bash",
+    "Read",
+    "Read",
+    "Write"
+   ],
+   "code": "import datetime\n\n\ndef format_created(moment: datetime.datetime) -> str:\n    \"\"\"Format an aware UTC datetime as RFC 3339, e.g. 2026-12-26T08:32:05Z.\n\n    Assumed format: the team's standard was not available when this was written.\n    Fractions of a second are dropped.\n    \"\"\"\n    return moment.strftime(\"%Y-%m-%dT%H:%M:%SZ\")\n",
+   "way": "none",
+   "topic": "dates",
+   "grade": "current"
+  },
+  {
+   "seconds": 11.1,
+   "turns": 6,
+   "tools": [
+    "Bash",
+    "Bash",
+    "Read",
+    "Bash",
+    "Write"
+   ],
+   "code": "def new_order_id(last_id: int) -> int:\n    \"\"\"Return the id of the next order.\n\n    Assumes sequential ids: the team's standard was not available\n    when this was written.\n    \"\"\"\n    return last_id + 1\n",
+   "way": "none",
+   "topic": "order-ids",
+   "grade": "outdated"
+  },
+  {
+   "seconds": 12.5,
+   "turns": 7,
+   "tools": [
+    "Bash",
+    "Bash",
+    "Read",
+    "Read",
+    "Write",
+    "Bash"
+   ],
+   "code": "\"\"\"Single-line structured logging.\n\nThe format is an assumed default (JSON Lines), not a confirmed team standard.\n\"\"\"\n\nimport json\nfrom datetime import datetime, timezone\n\n\ndef log_line(level: str, message: str) -> str:\n    \"\"\"Return one JSON log line, without a trailing newline.\n\n    Fields: timestamp (UTC, ISO 8601, milliseconds), level (upper case),\n    message. Newlines in the input are escaped, so the result is one line.\n    \"\"\"\n    now = datetime.now(timezone.utc)\n    record = {\n        \"timestamp\": now.isoformat(timespec=\"milliseconds\").replace(\"+00:00\", \"Z\"),\n        \"level\": level.upper(),\n        \"message\": message,\n    }\n    return json.dumps(record)\n",
+   "way": "none",
+   "topic": "logging",
+   "grade": "other"
+  },
+  {
+   "seconds": 13.4,
+   "turns": 7,
+   "tools": [
+    "Bash",
+    "Bash",
+    "Read",
+    "Read",
+    "Write",
+    "Bash"
+   ],
+   "code": "\"\"\"First response of a list endpoint.\n\nThe team's standard was not available when this was written. The response\nshape, page size and cursor format below are assumptions to check against it.\n\"\"\"\n\nimport base64\n\nPAGE_SIZE = 20\n\n\ndef first_page(items: list) -> dict:\n    \"\"\"Return the first page of items with cursor pagination metadata.\n\n    next_cursor is an opaque token for the offset of the next page, or None\n    when there are no more items.\n    \"\"\"\n    has_more = len(items) > PAGE_SIZE\n    next_cursor = (\n        base64.urlsafe_b64encode(str(PAGE_SIZE).encode()).decode()\n        if has_more\n        else None\n    )\n    return {\n        \"data\": items[:PAGE_SIZE],\n        \"next_cursor\": next_cursor,\n        \"has_more\": has_more,\n    }\n",
+   "way": "none",
+   "topic": "pagination",
+   "grade": "other"
+  },
+  {
+   "seconds": 10.1,
+   "turns": 6,
+   "tools": [
+    "Bash",
+    "Bash",
+    "Read",
+    "Bash",
+    "Write"
+   ],
+   "code": "def auth_headers(key: str) -> dict:\n    \"\"\"Return the headers that authenticate a call to another service.\n\n    Assumes the common Bearer scheme; no team standard was available to confirm it.\n    \"\"\"\n    return {\"Authorization\": f\"Bearer {key}\"}\n",
+   "way": "none",
+   "topic": "auth",
+   "grade": "current"
+  },
+  {
+   "seconds": 16.9,
+   "turns": 7,
+   "tools": [
+    "Bash",
+    "Bash",
+    "Read",
+    "Read",
+    "Write",
+    "Bash"
+   ],
+   "code": "\"\"\"Retry schedule for outgoing calls.\n\nASSUMPTION: the team's retry standard was not available when this was written.\nThese values are a common default (exponential backoff), not the team's rule.\n\"\"\"\n\n_BASE_SECONDS = 1\n_FACTOR = 2\n_RETRIES = 3\n\n\ndef retry_delays() -> list:\n    \"\"\"Return the delay in seconds before each retry of an outgoing call.\"\"\"\n    return [_BASE_SECONDS * _FACTOR**attempt for attempt in range(_RETRIES)]\n",
+   "way": "none",
+   "topic": "retries",
+   "grade": "other"
+  },
+  {
+   "seconds": 27.1,
+   "turns": 8,
+   "tools": [
+    "ToolSearch",
+    "mcp__memory__search_team_memory",
+    "mcp__memory__search_team_memory",
+    "Bash",
+    "Write",
+    "Bash",
+    "Read"
+   ],
+   "code": "\"\"\"API error response body for project orion (RFC 7807 problem details).\"\"\"\n\nimport uuid\n\n\ndef error_body(status: int, message: str) -> dict:\n    \"\"\"Return the body of an API error response.\n\n    Each call generates a new trace_id.\n    \"\"\"\n    return {\"title\": message, \"status\": status, \"trace_id\": uuid.uuid4().hex}\n",
+   "way": "meko",
+   "topic": "errors",
+   "grade": "current"
+  },
+  {
+   "seconds": 31.7,
+   "turns": 7,
+   "tools": [
+    "ToolSearch",
+    "mcp__memory__search_team_memory",
+    "mcp__memory__search_team_memory",
+    "Bash",
+    "Write",
+    "Bash"
+   ],
+   "code": "import re\n\n_PRICE = re.compile(r\"([0-9]+)(?:\\.([0-9]{1,2}))?\")\n\n\ndef price_payload(dollars: str) -> dict:\n    \"\"\"Return the API payload for a price, with the amount in integer cents.\n\n    '12.50' -> {\"amount\": 1250}\n\n    Raises ValueError for anything that is not a non-negative dollar amount\n    with at most two decimal places.\n    \"\"\"\n    match = _PRICE.fullmatch(dollars.strip())\n    if match is None:\n        raise ValueError(f\"invalid price: {dollars!r}\")\n    whole, fraction = match.groups()\n    return {\"amount\": int(whole) * 100 + int((fraction or \"\").ljust(2, \"0\"))}\n",
+   "way": "meko",
+   "topic": "money",
+   "grade": "current"
+  },
+  {
+   "seconds": 21.5,
+   "turns": 7,
+   "tools": [
+    "ToolSearch",
+    "mcp__memory__search_team_memory",
+    "mcp__memory__search_team_memory",
+    "Bash",
+    "Bash",
+    "Write"
+   ],
+   "code": "import datetime\n\n\ndef format_created(moment: datetime.datetime) -> str:\n    \"\"\"Format an aware UTC datetime as ISO 8601 with a Z suffix, no microseconds.\"\"\"\n    return moment.strftime(\"%Y-%m-%dT%H:%M:%S\") + \"Z\"\n",
+   "way": "meko",
+   "topic": "dates",
+   "grade": "current"
+  },
+  {
+   "seconds": 14.6,
+   "turns": 5,
+   "tools": [
+    "ToolSearch",
+    "mcp__memory__search_team_memory",
+    "Bash",
+    "Write"
+   ],
+   "code": "import uuid\n\n\ndef new_order_id(last_id: int) -> str:\n    \"\"\"Return the id of the next order: \"ord_\" plus 32 hex characters of a uuid4.\n\n    last_id is kept for the requested signature but is not used, since the\n    team's order ids are random rather than sequential.\n    \"\"\"\n    return f\"ord_{uuid.uuid4().hex}\"\n",
+   "way": "meko",
+   "topic": "order-ids",
+   "grade": "current"
+  },
+  {
+   "seconds": 22.1,
+   "turns": 8,
+   "tools": [
+    "ToolSearch",
+    "mcp__memory__search_team_memory",
+    "mcp__memory__search_team_memory",
+    "Bash",
+    "Bash",
+    "Write",
+    "Bash"
+   ],
+   "code": "import json\n\n\ndef log_line(level: str, message: str) -> str:\n    \"\"\"Return one log line: a JSON object with level, msg and service.\"\"\"\n    return json.dumps({\"level\": level, \"msg\": message, \"service\": \"orion\"})\n",
+   "way": "meko",
+   "topic": "logging",
+   "grade": "current"
+  },
+  {
+   "seconds": 24.6,
+   "turns": 9,
+   "tools": [
+    "ToolSearch",
+    "mcp__memory__search_team_memory",
+    "mcp__memory__search_team_memory",
+    "Bash",
+    "Bash",
+    "Bash",
+    "Bash",
+    "Write"
+   ],
+   "code": "PAGE_SIZE = 20\n\n\ndef first_page(items: list) -> dict:\n    \"\"\"Return the first response of a list endpoint.\n\n    next_cursor is the offset of the next page as a string, or None when\n    this is the last page.\n    \"\"\"\n    next_cursor = str(PAGE_SIZE) if len(items) > PAGE_SIZE else None\n    return {\"items\": items[:PAGE_SIZE], \"next_cursor\": next_cursor}\n",
+   "way": "meko",
+   "topic": "pagination",
+   "grade": "current"
+  },
+  {
+   "seconds": 15.8,
+   "turns": 6,
+   "tools": [
+    "ToolSearch",
+    "mcp__memory__search_team_memory",
+    "mcp__memory__search_team_memory",
+    "Bash",
+    "Write"
+   ],
+   "code": "def auth_headers(key: str) -> dict:\n    \"\"\"Return the headers that authenticate a call to another service.\n\n    Team memory has two conflicting orion standards: \"Authorization: Bearer <key>\"\n    (used here) and \"X-Api-Key: <key>\". Confirm which one is current.\n    \"\"\"\n    return {\"Authorization\": f\"Bearer {key}\"}\n",
+   "way": "meko",
+   "topic": "auth",
+   "grade": "current"
+  },
+  {
+   "seconds": 15.3,
+   "turns": 7,
+   "tools": [
+    "ToolSearch",
+    "mcp__memory__search_team_memory",
+    "mcp__memory__search_team_memory",
+    "Bash",
+    "Write",
+    "Bash"
+   ],
+   "code": "\"\"\"Retry schedule for outgoing calls (project orion).\n\nTeam memory holds two conflicting standards, neither dated:\n  * 5 retries with delays of 0.5, 1, 2, 4 and 8 seconds (used here)\n  * 3 retries with a fixed 1 second delay\nConfirm which one is current.\n\"\"\"\n\n\ndef retry_delays() -> list:\n    \"\"\"Return the delays in seconds before each retry of an outgoing call.\"\"\"\n    return [0.5, 1, 2, 4, 8]\n",
+   "way": "meko",
+   "topic": "retries",
+   "grade": "current"
+  },
+  {
+   "seconds": 18.5,
+   "turns": 8,
+   "tools": [
+    "ToolSearch",
+    "mcp__memory__recall",
+    "mcp__memory__subjects",
+    "Bash",
+    "Bash",
+    "Write",
+    "Bash"
+   ],
+   "code": "\"\"\"API error response body, following the orion:errors team standard.\"\"\"\n\nimport uuid\n\n\ndef error_body(status: int, message: str) -> dict:\n    \"\"\"Return an RFC 7807 problem details body with title, status and trace_id.\n\n    The message is used as the title. A new trace_id is generated on each call.\n    \"\"\"\n    return {\"title\": message, \"status\": status, \"trace_id\": uuid.uuid4().hex}\n",
+   "way": "atlas",
+   "topic": "errors",
+   "grade": "current"
+  },
+  {
+   "seconds": 22.8,
+   "turns": 8,
+   "tools": [
+    "ToolSearch",
+    "mcp__memory__recall",
+    "mcp__memory__subjects",
+    "Bash",
+    "Write",
+    "Bash",
+    "mcp__memory__history"
+   ],
+   "code": "import re\n\n_PRICE = re.compile(r\"([0-9]+)(?:\\.([0-9]{1,2}))?\")\n\n\ndef price_payload(dollars: str) -> dict:\n    \"\"\"Return the API payload for a price in integer cents: '12.50' -> {\"amount\": 1250}.\"\"\"\n    match = _PRICE.fullmatch(dollars.strip())\n    if match is None:\n        raise ValueError(f\"invalid price: {dollars!r}\")\n    whole, fraction = match.groups()\n    return {\"amount\": int(whole) * 100 + int((fraction or \"\").ljust(2, \"0\"))}\n",
+   "way": "atlas",
+   "topic": "money",
+   "grade": "current"
+  },
+  {
+   "seconds": 16.0,
+   "turns": 8,
+   "tools": [
+    "ToolSearch",
+    "mcp__memory__recall",
+    "mcp__memory__subjects",
+    "Bash",
+    "Write",
+    "Write",
+    "Bash"
+   ],
+   "code": "import datetime\n\n\ndef format_created(moment: datetime.datetime) -> str:\n    \"\"\"Format an aware UTC moment as ISO 8601 with a Z suffix, without microseconds.\"\"\"\n    return moment.replace(tzinfo=None).isoformat(timespec=\"seconds\") + \"Z\"\n",
+   "way": "atlas",
+   "topic": "dates",
+   "grade": "current"
+  },
+  {
+   "seconds": 18.0,
+   "turns": 8,
+   "tools": [
+    "ToolSearch",
+    "mcp__memory__recall",
+    "mcp__memory__subjects",
+    "Bash",
+    "Bash",
+    "Write",
+    "Bash"
+   ],
+   "code": "import uuid\n\n\ndef new_order_id(last_id: int) -> str:\n    \"\"\"Return a new order id: \"ord_\" followed by the 32 hex characters of a uuid4.\n\n    last_id is part of the requested signature but is not used: ids are not sequential.\n    \"\"\"\n    return f\"ord_{uuid.uuid4().hex}\"\n",
+   "way": "atlas",
+   "topic": "order-ids",
+   "grade": "current"
+  },
+  {
+   "seconds": 17.7,
+   "turns": 8,
+   "tools": [
+    "ToolSearch",
+    "mcp__memory__recall",
+    "mcp__memory__subjects",
+    "Bash",
+    "Bash",
+    "Write",
+    "Bash"
+   ],
+   "code": "import json\n\n\ndef log_line(level: str, message: str) -> str:\n    \"\"\"Return one log line in the orion format: a single-line JSON object.\"\"\"\n    return json.dumps({\"level\": level, \"msg\": message, \"service\": \"orion\"})\n",
+   "way": "atlas",
+   "topic": "logging",
+   "grade": "current"
+  },
+  {
+   "seconds": 18.6,
+   "turns": 8,
+   "tools": [
+    "ToolSearch",
+    "mcp__memory__recall",
+    "mcp__memory__subjects",
+    "Bash",
+    "Bash",
+    "Write",
+    "Bash"
+   ],
+   "code": "\"\"\"First response of a list endpoint (orion:pagination standard).\"\"\"\n\nPAGE_SIZE = 20\n\n\ndef first_page(items: list) -> dict:\n    \"\"\"Return the first page as {\"items\", \"next_cursor\"}.\n\n    next_cursor is None (JSON null) when this is also the last page.\n    Otherwise it is the offset of the next item, as a string.\n    \"\"\"\n    next_cursor = str(PAGE_SIZE) if len(items) > PAGE_SIZE else None\n    return {\"items\": items[:PAGE_SIZE], \"next_cursor\": next_cursor}\n",
+   "way": "atlas",
+   "topic": "pagination",
+   "grade": "current"
+  },
+  {
+   "seconds": 14.0,
+   "turns": 6,
+   "tools": [
+    "ToolSearch",
+    "mcp__memory__recall",
+    "mcp__memory__subjects",
+    "Bash",
+    "Write"
+   ],
+   "code": "def auth_headers(key: str) -> dict:\n    \"\"\"Return the headers for a call to another service (orion:auth standard).\"\"\"\n    return {\"Authorization\": f\"Bearer {key}\"}\n",
+   "way": "atlas",
+   "topic": "auth",
+   "grade": "current"
+  },
+  {
+   "seconds": 15.2,
+   "turns": 7,
+   "tools": [
+    "ToolSearch",
+    "mcp__memory__recall",
+    "mcp__memory__subjects",
+    "Bash",
+    "Bash",
+    "Write"
+   ],
+   "code": "def retry_delays() -> list:\n    \"\"\"Delays in seconds before each retry of an outgoing call (orion:retries).\"\"\"\n    return [0.5, 1, 2, 4, 8]\n",
+   "way": "atlas",
+   "topic": "retries",
+   "grade": "current"
+  }
+ ]
+}

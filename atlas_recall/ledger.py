@@ -5,6 +5,7 @@ account, so a trace names the record id, the people, the dates and the rule that
 """
 
 import json
+import time
 import logging
 from datetime import datetime, timezone
 from typing import Protocol
@@ -12,6 +13,7 @@ from typing import Protocol
 from .core import RecallError, required, subject_key
 
 LEDGER_AGENT = "atlas_recall:ledger"
+READ_ATTEMPTS = 3
 RULES = {
     "stored": "No visible record for this subject, so the fact waits as a private draft.",
     "superseded": "Same author with an equal or newer date: the older version moves to history.",
@@ -56,8 +58,17 @@ class MekoLedger:
 
     def why(self, subject: str) -> dict:
         key = subject_key(subject)
-        data = self._store.call("conversation_get", conversation_id=self._conversation(key),
-                                agent_id=LEDGER_AGENT, include_messages=True)
+        conversation = self._conversation(key)
+        for attempt in range(1, READ_ATTEMPTS + 1):
+            try:
+                data = self._store.call("conversation_get", conversation_id=conversation,
+                                        agent_id=LEDGER_AGENT, include_messages=True)
+                break
+            except RecallError:
+                # Seen right after an approval: the same read succeeds a moment later.
+                if attempt == READ_ATTEMPTS:
+                    raise
+                time.sleep(attempt)
         messages = data.get("messages")
         if not isinstance(messages, list):
             raise RecallError("Meko conversation_get returned no message list")

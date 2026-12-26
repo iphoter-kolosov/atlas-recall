@@ -241,10 +241,10 @@ class MekoTest(unittest.TestCase):
 
     def test_failed_conversation_creation_stops_before_memory_call(self):
         self.send.side_effect = [rpc(1, {"protocolVersion": VERSION}), response(),
-                                 tool(2, {"error": "datapack_id_required"})]
-        with self.assertRaisesRegex(MekoError, "conversation_create"):
+                                 *(tool(n, {"error": "datapack_id_required"}) for n in (2, 3, 4))]
+        with patch("atlas_recall.meko.time.sleep"), self.assertRaisesRegex(MekoError, "conversation_create"):
             self.store.list_all()
-        self.assertEqual(self.send.call_count, 3)
+        self.assertEqual(self.send.call_count, 5)
 
     def test_initialization_notification_error_is_not_swallowed(self):
         self.send.side_effect = [rpc(1, {"protocolVersion": VERSION}),

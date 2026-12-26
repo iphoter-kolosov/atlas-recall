@@ -33,6 +33,8 @@ We then made an exactly named project outrank look-alikes and re-ran the same ca
 
 **Tokens and latency** (25 December 2026, same 40 cases, one model; `demo/bench_cost.py`): right answers 40 with the whole journal in the prompt, 36 with Meko search, 40 with Atlas; median memory tokens 2298, 1318, 522; median lookup none, 1.0 s, 1.7 s. A cold start reads every record: 8 s for 40 records.
 
+**Real agents** (26 December 2026, `demo/agent_bench.py`): headless Claude Code (Haiku and Sonnet) wrote code for 8 changed team standards. Current standard followed: 5/16 with no memory, 16/16 with Meko search or Atlas when notes are dated; with undated notes 14/16 with search and 16/16 with Atlas. Small sample.
+
 **Live demo:** <https://iphoter-kolosov.github.io/atlas-recall/> (also `demo/stand/index.html`; a replay of a recorded live run; `demo/record.py` re-records it, `demo/stand/build.py` rebuilds the page).
 
 **Tool swap:** a fact written by Claude Code was invisible to Codex until a human approved it, then Codex got it with author and source.
@@ -96,6 +98,9 @@ args = ["serve"]
 env_vars = ["MEKO_API_KEY"]
 env = { ATLAS_RECALL_AGENT = "codex:myrepo" }
 ```
+
+In non-interactive runs (`codex exec`) Codex rejects MCP tools that are not approved. Allow them with
+`default_tools_approval_mode = "approve"` in the server entry, only for a server you trust.
 
 ### Gemini CLI
 
